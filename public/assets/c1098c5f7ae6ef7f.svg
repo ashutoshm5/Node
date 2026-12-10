@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44.2032" height="47.6701" viewBox="0 0 44.2032 47.6701" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Group 2147207793">
+<g id="Ellipse 529">
+<use xlink:href="#stroke0_0_32" fill="#00FF09"/>
+<mask id="stroke1_0_32" fill="white">
+<use xlink:href="#stroke0_0_32"/>
+</mask>
+<path d="M39.6954 9.4094C42.6519 13.6031 44.2368 18.7351 44.2024 24.0031C44.1679 29.2712 42.5161 34.3785 39.505 38.5268L22.1013 23.835L39.6954 9.4094Z" stroke-width="1.73346" stroke="#00FF09" mask="url(#stroke1_0_32)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_32" d="M39.6954 9.4094C42.6519 13.6031 44.2368 18.7351 44.2024 24.0031C44.1679 29.2712 42.5161 34.3785 39.505 38.5268L22.1013 23.835L39.6954 9.4094Z"/>
+</defs>
+</svg>

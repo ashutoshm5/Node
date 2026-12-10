@@ -1,0 +1,336 @@
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #000;
+  color: #e4ece8;
+  --logo-w: min(64vw, 105dvmin, 840px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.intro-overlay.exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.intro-overlay .morph {
+  grid-area: 1 / 1;
+  --duration: 1.2s;
+  overflow: hidden;
+  --final-scale: 0.068;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.intro-overlay .morph::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 86vmin;
+  width: 86dvmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 31% 23%, rgba(255, 255, 255, 0.75), transparent 46%),
+    radial-gradient(circle at 38% 33%, #fff 0%, #fcfdfd 31%, #edf1f0 58%, #c4cecb 80%, #e2e8e6 100%);
+  opacity: 0;
+}
+
+.intro-overlay .morph.ending {
+  animation: intro-contract var(--duration) cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+.intro-overlay .morph.ending::after {
+  animation: intro-white-disc var(--duration) ease-in-out both;
+}
+
+.intro-overlay .morph.ending canvas {
+  animation: intro-dissolve var(--duration) ease-in-out both;
+}
+
+.intro-overlay .morph.finished {
+  transform: scale(var(--final-scale));
+}
+
+.intro-overlay .morph.finished::after {
+  animation: intro-disc-retire 0.08s linear 0.16s both;
+}
+
+.intro-overlay .node-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.intro-overlay .node-badges img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: auto;
+  max-width: none;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.intro-overlay .morph.finished .node-badges,
+.intro-overlay .morph.finished canvas,
+.intro-overlay .morph.finished output {
+  display: none;
+}
+
+.intro-overlay .intro-node-logo {
+  grid-area: 1 / 1;
+  width: var(--logo-w);
+  aspect-ratio: 272 / 89;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(9.9926%, 1.771%);
+}
+
+.intro-overlay .node-logo-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.intro-overlay .logo-o-dot {
+  opacity: 0;
+}
+
+.intro-overlay .logo-o-spin {
+  opacity: 0;
+  transform: rotate(68deg);
+  transform-origin: 0 0;
+}
+
+.intro-overlay .o-reveal-arc {
+  stroke-dasharray: 165 170;
+  stroke-dashoffset: 165;
+}
+
+.intro-overlay .logo-letter {
+  opacity: 0;
+}
+
+.intro-overlay .logo-n {
+  transform: translateX(12px);
+}
+
+.intro-overlay .logo-d {
+  transform: translateX(-12px);
+}
+
+.intro-overlay .logo-e {
+  transform: translateX(-14px);
+}
+
+.intro-overlay .intro-node-logo.reveal {
+  opacity: 1;
+  animation: intro-logo-settle 0.62s cubic-bezier(0.32, 0, 0.18, 1) 0.56s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .logo-o-dot {
+  animation: intro-dot-handoff 0.18s ease-out 0s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .logo-o-spin {
+  animation:
+    intro-o-spin-ccw 0.96s cubic-bezier(0.18, 0.92, 0.28, 1) 0.12s both,
+    intro-o-ring-fade 0.16s ease-out 0.12s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .o-reveal-arc {
+  animation: intro-o-sweep-ccw 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .logo-n {
+  animation: intro-letter-in-left 0.58s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .logo-d {
+  animation: intro-letter-in-right 0.58s cubic-bezier(0.22, 1, 0.36, 1) 1.28s both;
+}
+
+.intro-overlay .intro-node-logo.reveal .logo-e {
+  animation: intro-letter-in-far-right 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.4s both;
+}
+
+.intro-overlay canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  grid-area: 1 / 1;
+}
+
+.intro-overlay canvas[hidden] {
+  display: none;
+}
+
+.intro-overlay output {
+  grid-area: 1 / 1;
+  max-width: 38ch;
+  padding: 1rem;
+  text-align: center;
+}
+
+.intro-overlay output:empty {
+  display: none;
+}
+
+@keyframes intro-contract {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--final-scale));
+  }
+}
+
+@keyframes intro-white-disc {
+  0%,
+  10% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  72% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-disc-retire {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-dissolve {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-dot-handoff {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-o-ring-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-o-sweep-ccw {
+  from {
+    stroke-dashoffset: 165;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-o-spin-ccw {
+  from {
+    transform: rotate(68deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes intro-logo-settle {
+  from {
+    transform: translate(9.9926%, 1.771%);
+  }
+  to {
+    transform: translate(-1.3385%, 1.2344%);
+  }
+}
+
+@keyframes intro-letter-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes intro-letter-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes intro-letter-in-far-right {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay .morph,
+  .intro-overlay .morph.ending,
+  .intro-overlay .morph.finished {
+    display: none;
+  }
+  .intro-overlay .intro-node-logo,
+  .intro-overlay .intro-node-logo.reveal {
+    animation: none;
+    opacity: 1;
+    transform: translate(-1.3385%, 1.2344%);
+  }
+  .intro-overlay .logo-o-dot,
+  .intro-overlay .logo-o-spin,
+  .intro-overlay .logo-letter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .intro-overlay .o-reveal-arc {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

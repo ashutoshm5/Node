@@ -1,0 +1,536 @@
+.feature-screen {
+  --u: min(0.078125cqw, 1px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* Match the Figma frame so the glass ribs meet exactly at the section seam. */
+  min-block-size: calc(832 * var(--u));
+  background: var(--ink);
+}
+
+.feature-backdrop {
+  --backdrop-u: var(--u);
+  position: absolute;
+  top: 0;
+  height: calc(832 * var(--backdrop-u));
+  left: 50%;
+  width: calc(1280 * var(--backdrop-u));
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* Anchor the events frame to its bottom edge so its ribs continue into the next section. */
+.feature-backdrop[data-variant="events"] {
+  top: auto;
+  bottom: 0;
+}
+
+.feature-backdrop .node-background {
+  width: calc(2111.91 * var(--backdrop-u));
+  top: calc(-182.96 * var(--backdrop-u));
+  left: calc(-587.66 * var(--backdrop-u));
+  translate: none;
+}
+
+.backdrop-bank[data-side="right"] {
+  --rib-mask: url("/assets/7007dd624ccdee32.svg");
+  --mask-width: 814;
+  --mask-height: 873;
+  --rib-width: 49;
+  --rib-scale: 1;
+  --glow-width: 1095.58;
+}
+
+.backdrop-bank[data-side="left"] {
+  --rib-mask: url("/assets/4dd35207210137d3.svg");
+  --mask-width: 834.513;
+  --mask-height: 895;
+  --rib-width: 50.235;
+  --rib-scale: 1.0252;
+  --glow-width: 1123.19;
+  --flip-x: -1;
+}
+
+.feature-backdrop[data-variant="execution"] .backdrop-bank {
+  --flip-y: -1;
+}
+
+.backdrop-glow,
+.backdrop-rib {
+  position: absolute;
+  top: calc(var(--y) * var(--backdrop-u));
+  left: calc(var(--x) * var(--backdrop-u));
+  scale: var(--flip-x, 1) var(--flip-y, 1);
+}
+
+.backdrop-glow {
+  width: calc(var(--glow-width) * var(--backdrop-u));
+  max-width: none;
+}
+
+.backdrop-mask,
+.backdrop-extra {
+  position: absolute;
+  top: calc(var(--y) * var(--backdrop-u));
+  left: 0;
+  width: 100%;
+  height: calc(var(--mask-height) * var(--backdrop-u));
+  scale: var(--flip-x, 1) var(--flip-y, 1);
+}
+
+.backdrop-mask {
+  mask: var(--rib-mask) calc(var(--mask-x) * var(--backdrop-u)) 0 /
+    calc(var(--mask-width) * var(--backdrop-u)) calc(var(--mask-height) * var(--backdrop-u))
+    no-repeat no-clip;
+}
+
+.backdrop-extra {
+  left: 50%;
+  width: 100cqw;
+  translate: -50% 0;
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+.backdrop-extra .backdrop-mask-content {
+  left: calc(50% - 640 * var(--backdrop-u));
+  right: auto;
+  width: calc(1280 * var(--backdrop-u));
+}
+
+.backdrop-bank[data-side="right"] .backdrop-extra {
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 14%, #000 35%);
+}
+
+.backdrop-bank[data-side="left"] .backdrop-extra {
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 16%, #000 38%);
+}
+
+/* Undo the group flip so each rib keeps its Figma position and its own flip. */
+.backdrop-mask-content {
+  position: absolute;
+  inset: 0;
+  scale: var(--flip-x, 1) var(--flip-y, 1);
+}
+
+.backdrop-rib {
+  width: calc(var(--rib-width) * var(--backdrop-u));
+  height: calc(var(--height) * var(--backdrop-u));
+  border: calc(var(--rib-scale) * var(--backdrop-u)) solid #25b12a;
+  border-radius: calc(26 * var(--rib-scale) * var(--backdrop-u));
+  background: linear-gradient(to right, #002d02, transparent);
+  box-shadow: calc(-5 * var(--rib-scale) * var(--backdrop-u))
+    calc(12 * var(--rib-scale) * var(--backdrop-u))
+    calc(14.8 * var(--rib-scale) * var(--backdrop-u)) calc(4 * var(--rib-scale) * var(--backdrop-u))
+    #000a00;
+}
+
+.feature-intro,
+.event-stack,
+.execution-layout {
+  position: relative;
+}
+
+.feature-intro {
+  text-align: center;
+  padding-inline: 20px;
+}
+
+.feature-title {
+  font-family: var(--lequire);
+  font-size: clamp(22px, calc(35.96 * var(--u)), 35.96px);
+  font-weight: 400;
+  letter-spacing: clamp(1.98px, calc(3.2364 * var(--u)), 3.2364px);
+  line-height: normal;
+}
+
+.feature-copy,
+.execution-note p {
+  font-size: clamp(14px, calc(16 * var(--u)), 16px);
+  line-height: normal;
+}
+
+.feature-copy {
+  max-width: max(550px, calc(864 * var(--u)));
+  margin-inline: auto;
+}
+
+.feature-title em,
+.feature-copy em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.events-screen {
+  padding-block: calc(71 * var(--u)) calc(167 * var(--u));
+}
+
+.events-intro {
+  min-block-size: calc(139 * var(--u));
+}
+
+.events-intro .feature-copy {
+  margin-block-start: calc(9 * var(--u));
+}
+
+.event-stack {
+  --card-u: clamp(0.75px, var(--u), 1px);
+  width: calc(492.689 * var(--card-u));
+  height: calc(455 * var(--card-u));
+  margin-inline: auto;
+}
+
+.event-card {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: calc(3 - var(--position));
+  isolation: isolate;
+  width: calc(360.769 * var(--card-u));
+  height: 100%;
+  border: calc(1.346 * var(--card-u)) solid #002d02;
+  border-radius: calc(35 * var(--card-u));
+  backdrop-filter: blur(14px);
+  color: #002d02;
+  cursor: pointer;
+  text-align: center;
+  line-height: normal;
+  transform: translateX(var(--card-shift, 0px));
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms,
+    color 240ms;
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(
+    142.6668deg,
+    rgb(246 246 246 / 0.985) 9.0111%,
+    rgb(149 223 152 / 0.96) 100%
+  );
+  filter: grayscale(0);
+  transition: filter 260ms ease;
+}
+
+.event-card[data-position="1"] {
+  --card-shift: calc(70 * var(--card-u));
+}
+
+.event-card[data-position="2"] {
+  --card-shift: calc(131.92 * var(--card-u));
+}
+
+.event-card[aria-pressed="false"] {
+  border-color: #262626;
+  backdrop-filter: grayscale(1) blur(14px);
+  color: #151515;
+}
+
+.event-card[aria-pressed="false"]::before {
+  filter: grayscale(1);
+}
+
+.event-card:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card,
+  .event-card::before {
+    transition: none;
+  }
+}
+
+.event-logo,
+.event-logo img,
+.event-name,
+.event-details,
+.event-pin,
+.event-location {
+  position: absolute;
+}
+
+.event-logo {
+  top: calc(71.344 * var(--card-u));
+  left: calc(68.654 * var(--card-u));
+  width: calc(221.007 * var(--card-u));
+  height: calc(52.071 * var(--card-u));
+}
+
+.event-logo img {
+  max-width: none;
+}
+
+.event-logo-shadow {
+  top: calc(2.26 * var(--card-u));
+  left: calc(31.12 * var(--card-u));
+  width: calc(42.2514 * var(--card-u));
+  rotate: -90deg;
+}
+
+.event-logo-n {
+  top: calc(-13.99 * var(--card-u));
+  left: calc(2.18 * var(--card-u));
+  width: calc(61.5884 * var(--card-u));
+}
+
+.event-logo-o {
+  top: calc(-13.687 * var(--card-u));
+  left: calc(63.38 * var(--card-u));
+  width: calc(52.7682 * var(--card-u));
+}
+
+.event-logo-d {
+  top: calc(-13.998 * var(--card-u));
+  left: calc(116.19 * var(--card-u));
+  width: calc(51.6954 * var(--card-u));
+}
+
+.event-logo-e {
+  top: calc(-13.996 * var(--card-u));
+  left: calc(174.69 * var(--card-u));
+  width: calc(49.0071 * var(--card-u));
+}
+
+.event-name,
+.event-details {
+  font-size: calc(21.538 * var(--card-u));
+}
+
+.event-name {
+  top: calc(140.004 * var(--card-u));
+  inset-inline: 0;
+  translate: calc(3.574 * var(--card-u)) 0;
+  font-family: "Google Sans:Bold", "Google Sans", sans-serif;
+  font-weight: 700;
+}
+
+.event-details {
+  top: calc(223.5 * var(--card-u));
+  width: calc(241 * var(--card-u));
+  left: 50%;
+  translate: -50% 0;
+}
+
+.event-pin {
+  top: calc(344.614 * var(--card-u));
+  left: calc(168.274 * var(--card-u));
+  width: calc(32.308 * var(--card-u));
+}
+
+.event-location {
+  top: calc(385.5 * var(--card-u));
+  inset-inline: 0;
+  translate: calc(7 * var(--card-u)) 0;
+  font-size: calc(16.026 * var(--card-u));
+}
+
+.execution-screen {
+  padding-block: calc(76 * var(--u)) calc(73 * var(--u));
+}
+
+.execution-intro {
+  display: grid;
+  grid-template-rows: minmax(calc(94 * var(--u)), auto) auto;
+}
+
+.execution-intro .feature-title {
+  font-size: clamp(22px, calc(35.958 * var(--u)), 35.958px);
+  letter-spacing: clamp(1.98px, calc(3.2362 * var(--u)), 3.2362px);
+}
+
+.execution-intro .feature-copy {
+  min-block-size: calc(60 * var(--u));
+}
+
+.execution-layout {
+  min-block-size: calc(459 * var(--u));
+  margin-block-start: calc(70 * var(--u));
+}
+
+.execution-art {
+  --art-u: var(--u);
+  --art-left: calc(50% - 640 * var(--art-u));
+  position: absolute;
+  inset: 0;
+}
+
+.execution-motto {
+  position: absolute;
+  top: calc(27 * var(--art-u));
+  left: calc(var(--art-left) + 246 * var(--art-u));
+  font-family: "Google Sans:Medium", "Google Sans", sans-serif;
+  font-size: calc(26.625 * var(--art-u));
+  font-weight: 500;
+  line-height: normal;
+  white-space: nowrap;
+  background: linear-gradient(white, #baffbc);
+  background-clip: text;
+  color: transparent;
+}
+
+.execution-photo {
+  position: absolute;
+  overflow: hidden;
+}
+
+.execution-photo img {
+  position: absolute;
+  left: 0;
+  max-width: none;
+}
+
+.execution-photo-lower {
+  top: calc(145 * var(--art-u));
+  left: calc(var(--art-left) + 375.33 * var(--art-u));
+  width: calc(220.669 * var(--art-u));
+  height: calc(168.834 * var(--art-u));
+  border-radius: calc(26.898 * var(--art-u)) 0 calc(26.898 * var(--art-u))
+    calc(26.898 * var(--art-u));
+}
+
+.execution-photo-lower img {
+  top: -52.8%;
+  width: 208.05%;
+}
+
+.execution-photo-upper {
+  top: calc(40 * var(--art-u));
+  left: calc(var(--art-left) + 613 * var(--art-u));
+  width: calc(220 * var(--art-u));
+  height: calc(169 * var(--art-u));
+  border-radius: calc(25 * var(--art-u)) calc(25 * var(--art-u)) calc(25 * var(--art-u)) 0;
+}
+
+.execution-photo-upper img {
+  top: -44.42%;
+  width: 197.27%;
+}
+
+.execution-path {
+  position: absolute;
+  top: calc(34.5 * var(--art-u));
+  left: calc(var(--art-left) + 233.98125 * var(--art-u));
+  width: calc(610.5 * var(--art-u));
+  max-width: none;
+  pointer-events: none;
+}
+
+.execution-note {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  left: calc(50% + var(--x) * var(--u));
+  width: calc(var(--note-width) * var(--u));
+}
+
+.execution-note h3 {
+  font-size: calc(19.311 * var(--u));
+  font-weight: 400;
+  line-height: normal;
+  color: #d4f8d6;
+  margin-block-end: calc(var(--gap, 3) * var(--u));
+}
+
+.note-impact {
+  --x: 238;
+  --y: 82;
+  --note-width: 299;
+}
+
+.note-ventures {
+  --x: 30;
+  --y: 261;
+  --note-width: 358;
+  --gap: 1;
+}
+
+.note-builders {
+  --x: -537;
+  --y: 353;
+  --note-width: 434;
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .execution-layout {
+    min-block-size: auto;
+    margin-block-start: 38px;
+  }
+
+  .execution-art {
+    --art-u: min(0.146cqw, 0.88px);
+    --art-left: calc(50% - 539.25 * var(--art-u));
+    position: relative;
+    height: calc(324 * var(--art-u));
+  }
+
+  .execution-notes {
+    display: grid;
+    gap: 24px;
+    width: min(calc(100% - 40px), 480px);
+    margin: 32px auto 0;
+  }
+
+  .execution-note {
+    position: static;
+    width: auto;
+    text-align: left;
+  }
+
+  .execution-note h3 {
+    font-size: 17px;
+    margin-block-end: 4px;
+  }
+}
+
+@media (max-width: 767px) {
+  .feature-backdrop {
+    --backdrop-u: max(0.53125px, var(--u));
+  }
+
+  .feature-screen {
+    padding-block: 62px 70px;
+  }
+
+  .events-intro {
+    min-block-size: auto;
+  }
+
+  .feature-title,
+  .execution-intro .feature-title {
+    font-size: clamp(21px, 4.15vw, 32px);
+    letter-spacing: 0.09em;
+  }
+
+  .feature-copy,
+  .execution-note p {
+    font-size: 14px;
+  }
+
+  .feature-copy {
+    max-width: 550px;
+  }
+
+  .events-intro .feature-copy {
+    margin-block-start: 12px;
+  }
+
+  .event-stack {
+    --card-u: min(0.189cqw, 0.75px);
+    margin-block-start: 48px;
+  }
+
+  .execution-intro {
+    display: block;
+  }
+
+  .execution-intro .feature-copy {
+    min-block-size: auto;
+    margin-block-start: 16px;
+  }
+}

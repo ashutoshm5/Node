@@ -1,0 +1,14 @@
+{
+  "title": "NODE",
+  "description": "Displays a continuously rotating half-orb visualization of data, preserving the existing interface for clear, at-a-glance exploration.",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
