@@ -33,15 +33,21 @@ export default function EventsOverview() {
   return (
     <section className="feature-screen events-screen" id="events" aria-labelledby="events-title">
       <FeatureBackdrop variant="events" />
-      <header className="feature-intro events-intro">
+      <header className="feature-intro events-intro" data-scroll-reveal="intro">
         <h2 id="events-title" className="feature-title">
-          Upcoming <em>Summits</em> &amp; <em>Sprints</em>
+          <span>Upcoming</span>{" "}
+          <span>
+            <em>Summits</em>
+          </span>{" "}
+          <span>
+            &amp; <em>Sprints</em>
+          </span>
         </h2>
         <p className="feature-copy">
           Discover conferences, workshops, and meetups from <em>Node</em>
         </p>
       </header>
-      <div className="event-stack" role="group" aria-label="Upcoming events">
+      <div className="event-stack" data-scroll-reveal="cards" role="group" aria-label="Upcoming events">
         {logoLayers.map((logo, index) => {
           const position = (index - active + logoLayers.length) % logoLayers.length;
           return (

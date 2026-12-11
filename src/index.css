@@ -57,14 +57,49 @@
 
 .node-page {
   --ink: #0d0d0d;
+  --orb-overlap: clamp(128px, 16svh, 172px);
   --white: #fff;
   --green: #00ff09;
   --google-sans: "Google Sans:Regular", "Google Sans", sans-serif;
   --lequire: "Lequire DEMO:Regular", "Lequire DEMO", sans-serif;
   container-type: inline-size;
+  isolation: isolate;
   background: var(--ink);
   color: var(--white);
   font-family: var(--google-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not([data-scroll-reveal="cards"]) {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  [data-reveal-state="entered"]:not([data-scroll-reveal="cards"]) {
+    animation: section-content-enter 580ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  [data-scroll-reveal="intro"][data-reveal-state="entered"] > p {
+    animation: section-content-enter 500ms cubic-bezier(0.22, 1, 0.36, 1) 100ms backwards;
+  }
+
+  [data-reveal-state]:is(:focus-visible, :focus-within):not([data-scroll-reveal="cards"]) {
+    opacity: 1;
+    translate: none;
+    animation: none;
+  }
+}
+
+@keyframes section-content-enter {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0;
+  }
 }
 
 .composition {
@@ -74,6 +109,10 @@
   --button-u: clamp(0.8px, var(--u), 1px);
   --orb-u: clamp(0.5px, 0.078125cqw, 1.25px);
   min-height: 100svh;
+}
+
+.hero-backdrop {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--orb-overlap)), transparent);
 }
 
 .node-background {
@@ -314,8 +353,16 @@
   --orb-bleed: calc(32 * var(--orb-u));
   position: absolute;
   z-index: 1;
-  inset: calc(clamp(calc(465 * var(--u)), calc(100svh - 490 * var(--u)), calc(520 * var(--u))) - var(--orb-bleed)) 0 0;
+  inset: calc(clamp(calc(465 * var(--u)), calc(100svh - 490 * var(--u)), calc(520 * var(--u))) - var(--orb-bleed)) 0 calc(-1 * var(--orb-overlap));
   overflow: hidden;
+  /* Carry the same orb through the seam, leaving a faint trace behind the events heading. */
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(100% - var(--orb-overlap) - 56px),
+    rgb(0 0 0 / 0.56) calc(100% - var(--orb-overlap)),
+    rgb(0 0 0 / 0.14) calc(100% - var(--orb-overlap) + 64px),
+    transparent
+  );
   pointer-events: none;
 }
 

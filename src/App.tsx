@@ -1,17 +1,15 @@
 import { useState } from "react";
 import EventsOverview from "./EventsOverview";
+import ExecutionEngine from "./ExecutionEngine";
 import ExecutionOverview from "./ExecutionOverview";
 import IntroExperience from "./IntroExperience";
+import NodeLogo from "./NodeLogo";
 import Orb from "./Orb";
+import SectionReveal from "./SectionReveal";
+import SiteFooter from "./SiteFooter";
 import "./feature-screens.css";
 
 const assetPathPrefix = "/assets";
-const logoShadow = `${assetPathPrefix}/51a43e42d5422114.svg`;
-const logoN = `${assetPathPrefix}/685fe885bed4f714.svg`;
-const logoOBase = `${assetPathPrefix}/b954a232a52f4daa.svg`;
-const logoO = `${assetPathPrefix}/8417c99fc0c3bbe8.svg`;
-const logoD = `${assetPathPrefix}/4a4442d11525aba0.svg`;
-const logoE = `${assetPathPrefix}/8970a100347ca10a.svg`;
 const connectAccent = `${assetPathPrefix}/072dbce0bc856bd3.svg`;
 const titleDivider = `${assetPathPrefix}/c8f66a197fe5a4b0.svg`;
 const launchAccent = `${assetPathPrefix}/c1098c5f7ae6ef7f.svg`;
@@ -19,26 +17,6 @@ const exploreMark = `${assetPathPrefix}/425ecc52223c1710.svg`;
 const background = `${assetPathPrefix}/5505c6f59aa07770.svg`;
 
 const navigation = ["Home", "Community", "Products", "Team", "Events"];
-
-function NodeLogo() {
-  return (
-    <a className="node-logo relative block" href="#home" aria-label="NODE home">
-      {[0, 1].map((layer) => (
-        <div className="logo-n-layer absolute" key={layer} aria-hidden="true">
-          <img className="logo-shadow absolute" src={logoShadow} alt="" />
-          <span className="logo-shade absolute" />
-          <img className="logo-n absolute" src={logoN} alt="" />
-        </div>
-      ))}
-      <img className="logo-o-base absolute" src={logoOBase} alt="" />
-      <img className="logo-o absolute" src={logoO} alt="" />
-      <img className="logo-d absolute" src={logoD} alt="" />
-      <img className="logo-d absolute" src={logoD} alt="" />
-      <img className="logo-e absolute" src={logoE} alt="" />
-      <img className="logo-e absolute" src={logoE} alt="" />
-    </a>
-  );
-}
 
 function Header() {
   return (
@@ -76,13 +54,12 @@ export default function App() {
   return (
     <>
       {showIntro && <IntroExperience onComplete={() => setShowIntro(false)} />}
-      <main className="node-page" id="home">
-      <div className="composition relative isolate overflow-hidden">
-        <img
-          className="node-background pointer-events-none absolute max-w-none"
-          src={background}
-          alt=""
-        />
+      <div className="node-page">
+      <main id="home">
+      <div className="composition relative overflow-x-clip">
+        <div className="hero-backdrop pointer-events-none absolute inset-0 overflow-hidden">
+          <img className="node-background absolute max-w-none" src={background} alt="" />
+        </div>
         <Header />
         <section
           className="hero relative z-10 flex flex-col items-center"
@@ -126,8 +103,12 @@ export default function App() {
         <Orb />
       </div>
       <EventsOverview />
+      <ExecutionEngine />
       <ExecutionOverview />
       </main>
+      <SiteFooter />
+      </div>
+      <SectionReveal />
     </>
   );
 }
