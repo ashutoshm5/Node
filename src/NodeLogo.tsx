@@ -1,10 +1,10 @@
 const assetPathPrefix = "/assets";
-const logoShadow = `${assetPathPrefix}/51a43e42d5422114.svg`;
-const logoN = `${assetPathPrefix}/685fe885bed4f714.svg`;
-const logoOBase = `${assetPathPrefix}/b954a232a52f4daa.svg`;
-const logoO = `${assetPathPrefix}/8417c99fc0c3bbe8.svg`;
-const logoD = `${assetPathPrefix}/4a4442d11525aba0.svg`;
-const logoE = `${assetPathPrefix}/8970a100347ca10a.svg`;
+const logoShadow = `${assetPathPrefix}/51a43e42d5422114.svg?theme=aqua-v2`;
+const logoN = `${assetPathPrefix}/685fe885bed4f714.svg?theme=aqua-v2`;
+const logoOBase = `${assetPathPrefix}/b954a232a52f4daa.svg?theme=aqua-v2`;
+const logoO = `${assetPathPrefix}/8417c99fc0c3bbe8.svg?theme=aqua-v2`;
+const logoD = `${assetPathPrefix}/4a4442d11525aba0.svg?theme=aqua-v2`;
+const logoE = `${assetPathPrefix}/8970a100347ca10a.svg?theme=aqua-v2`;
 
 export default function NodeLogo() {
   return (

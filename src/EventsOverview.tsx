@@ -3,25 +3,25 @@ import FeatureBackdrop from "./FeatureBackdrop";
 
 const logoLayers = [
   [
-    "/assets/a58ebdd2d01e4d0b.svg",
-    "/assets/adb433427ce3d7a4.svg",
-    "/assets/9259bd58cb608f7e.svg",
-    "/assets/e1d059ae2fab20d5.svg",
-    "/assets/9f9b869f45729d44.svg",
+    "/assets/a58ebdd2d01e4d0b.svg?theme=aqua-v2",
+    "/assets/adb433427ce3d7a4.svg?theme=aqua-v2",
+    "/assets/9259bd58cb608f7e.svg?theme=aqua-v2",
+    "/assets/e1d059ae2fab20d5.svg?theme=aqua-v2",
+    "/assets/9f9b869f45729d44.svg?theme=aqua-v2",
   ],
   [
-    "/assets/a58ebdd2d01e4d0b.svg",
-    "/assets/adb433427ce3d7a4.svg",
-    "/assets/9259bd58cb608f7e.svg",
-    "/assets/e1d059ae2fab20d5.svg",
-    "/assets/9f9b869f45729d44.svg",
+    "/assets/a58ebdd2d01e4d0b.svg?theme=aqua-v2",
+    "/assets/adb433427ce3d7a4.svg?theme=aqua-v2",
+    "/assets/9259bd58cb608f7e.svg?theme=aqua-v2",
+    "/assets/e1d059ae2fab20d5.svg?theme=aqua-v2",
+    "/assets/9f9b869f45729d44.svg?theme=aqua-v2",
   ],
   [
-    "/assets/a58ebdd2d01e4d0b.svg",
-    "/assets/a354d6491c8f1edc.svg",
-    "/assets/6b74c57ac45fb3a0.svg",
-    "/assets/016940cebee64063.svg",
-    "/assets/a51bfda5b661bbed.svg",
+    "/assets/a58ebdd2d01e4d0b.svg?theme=aqua-v2",
+    "/assets/a354d6491c8f1edc.svg?theme=aqua-v2",
+    "/assets/6b74c57ac45fb3a0.svg?theme=aqua-v2",
+    "/assets/016940cebee64063.svg?theme=aqua-v2",
+    "/assets/a51bfda5b661bbed.svg?theme=aqua-v2",
   ],
 ] as const;
 

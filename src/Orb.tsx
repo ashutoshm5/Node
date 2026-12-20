@@ -93,9 +93,9 @@ export default function Orb() {
       ref={stageRef}
       data-renderer={activeRenderer ?? undefined}
       role="img"
-      aria-label="An orb of connected white and neon-green points"
+      aria-label="An orb of connected white and aqua points"
     >
-      <img className="orb-fallback absolute max-w-none" src="/assets/e422145651f68b30.png" alt="" />
+      <img className="orb-fallback absolute max-w-none" src="/assets/orb-aqua.svg?theme=aqua-v2" alt="" />
       <canvas ref={webglRef} hidden={activeRenderer !== "webgl"} aria-hidden="true" />
       <canvas ref={canvasRef} hidden={activeRenderer !== "canvas"} aria-hidden="true" />
     </div>

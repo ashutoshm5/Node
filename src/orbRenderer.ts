@@ -1,5 +1,8 @@
+import { orbPointColor, orbAquaGLSL } from "./orbTheme";
 import vertexSource from "./orb.vert.glsl?raw";
-import fragmentSource from "./orb.frag.glsl?raw";
+import fragmentTemplate from "./orb.frag.glsl?raw";
+
+const fragmentSource = fragmentTemplate.replace("ORB_AQUA", orbAquaGLSL);
 
 const ROWS = 72;
 const SLOTS = 44;
@@ -125,7 +128,7 @@ function project(longitude: number, latitude: number, elapsed: number) {
     x: px * ripple,
     y: -py * ripple,
     strength: 0.075 + 0.925 * smooth(clamp((depth + 0.65) / 1.5)),
-    color: `rgb(${Math.round(57 + 193 * blend)},255,${Math.round(20 + 232 * blend)})`,
+    color: orbPointColor(blend),
   };
 }
 

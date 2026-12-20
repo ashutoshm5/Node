@@ -1,22 +1,25 @@
 import { useState } from "react";
+import ContactSection from "./ContactSection";
 import EventsOverview from "./EventsOverview";
 import ExecutionEngine from "./ExecutionEngine";
-import ExecutionOverview from "./ExecutionOverview";
+import FaqSection from "./FaqSection";
 import IntroExperience from "./IntroExperience";
 import NodeLogo from "./NodeLogo";
 import Orb from "./Orb";
 import SectionReveal from "./SectionReveal";
 import SiteFooter from "./SiteFooter";
+import VisionMissionSection from "./VisionMissionSection";
+import WhatWeDoSection from "./WhatWeDoSection";
+import WhatWeOfferSection from "./WhatWeOfferSection";
 import "./feature-screens.css";
 
 const assetPathPrefix = "/assets";
-const connectAccent = `${assetPathPrefix}/072dbce0bc856bd3.svg`;
-const titleDivider = `${assetPathPrefix}/c8f66a197fe5a4b0.svg`;
-const launchAccent = `${assetPathPrefix}/c1098c5f7ae6ef7f.svg`;
-const exploreMark = `${assetPathPrefix}/425ecc52223c1710.svg`;
-const background = `${assetPathPrefix}/5505c6f59aa07770.svg`;
+const connectAccent = `${assetPathPrefix}/072dbce0bc856bd3.svg?theme=aqua-v2`;
+const titleDivider = `${assetPathPrefix}/c8f66a197fe5a4b0.svg?theme=aqua-v2`;
+const launchAccent = `${assetPathPrefix}/c1098c5f7ae6ef7f.svg?theme=aqua-v2`;
+const background = `${assetPathPrefix}/5505c6f59aa07770.svg?theme=aqua-v2`;
 
-const navigation = ["Home", "Community", "Products", "Team", "Events"];
+const navigation = ["Home", "Community", "Programs", "Team", "Events"];
 
 function Header() {
   return (
@@ -95,16 +98,18 @@ export default function App() {
             this is where we stop talking and <em>start building</em> what’s next.
           </p>
           <a className="explore relative block" href="#events">
-            <span className="explore-outline absolute" aria-hidden="true" />
-            <img className="explore-mark absolute" src={exploreMark} alt="" />
-            <span className="explore-fill absolute grid place-items-center">Explore</span>
+            <span className="explore-fill absolute inset-0 grid place-items-center">Explore</span>
           </a>
         </section>
         <Orb />
       </div>
       <EventsOverview />
       <ExecutionEngine />
-      <ExecutionOverview />
+      <WhatWeDoSection />
+      <VisionMissionSection />
+      <WhatWeOfferSection />
+      <FaqSection />
+      <ContactSection />
       </main>
       <SiteFooter />
       </div>

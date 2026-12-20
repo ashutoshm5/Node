@@ -1,6 +1,20 @@
 @import "tailwindcss";
 
 @font-face {
+  font-family: "Lequire";
+  src: url("/fonts/Lequire.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Google Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lequire", "Google Sans", ui-sans-serif, sans-serif;
+}
+
+@font-face {
   font-family: "Lequire DEMO";
   src: url("/fonts/Lequire.otf") format("opentype");
   font-weight: 400;
@@ -32,10 +46,29 @@
   font-display: swap;
 }
 
+@keyframes offering-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.offering-fade {
+  animation: offering-fade 450ms ease-out both;
+}
+
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   }
 
   :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
@@ -56,10 +89,10 @@
 }
 
 .node-page {
-  --ink: #0d0d0d;
+  --ink: #000000;
   --orb-overlap: clamp(128px, 16svh, 172px);
   --white: #fff;
-  --green: #00ff09;
+  --accent: #74ffec;
   --google-sans: "Google Sans:Regular", "Google Sans", sans-serif;
   --lequire: "Lequire DEMO:Regular", "Lequire DEMO", sans-serif;
   container-type: inline-size;
@@ -197,8 +230,11 @@
 .node-nav,
 .account-links {
   height: calc(45 * var(--header-u));
-  border: calc(1 * var(--header-u)) solid var(--white);
   border-radius: 65px;
+}
+
+.account-links {
+  border: calc(1 * var(--header-u)) solid var(--white);
 }
 
 .node-nav {
@@ -234,7 +270,7 @@
   width: calc(92 * var(--header-u));
   height: calc(35 * var(--header-u));
   border-radius: 65px;
-  background: var(--green);
+  background: var(--accent);
   color: #000;
 }
 
@@ -273,7 +309,7 @@
 .title-build-accent {
   left: calc(434.23 * var(--title-u));
   top: calc(13 * var(--title-u));
-  color: var(--green);
+  color: var(--accent);
   font-size: calc(81.75 * var(--title-u));
   letter-spacing: calc(-6.54 * var(--title-u));
 }
@@ -310,12 +346,12 @@
 }
 
 .hero-copy em {
-  color: var(--green);
+  color: var(--accent);
   font-style: normal;
 }
 
 .explore {
-  width: calc(184 * var(--button-u));
+  width: calc(134 * var(--button-u));
   height: calc(50.978 * var(--button-u));
   margin-top: calc(34 * var(--u));
   border-radius: 95px;
@@ -323,30 +359,12 @@
   outline-color: var(--white);
 }
 
-.explore-outline,
 .explore-fill {
-  inset-block: 0;
+  inset: 0;
   border-radius: inherit;
-}
-
-.explore-outline {
-  left: 0;
-  width: calc(149 * var(--button-u));
-  border: calc(3 * var(--button-u)) solid var(--white);
-}
-
-.explore-fill {
-  right: 0;
-  width: calc(134 * var(--button-u));
-  background: linear-gradient(to left, var(--green), #009905);
+  background: linear-gradient(to left, var(--accent), #46998e);
   font-size: calc(24.478 * var(--button-u));
   line-height: normal;
-}
-
-.explore-mark {
-  width: calc(54.1412 * var(--button-u));
-  top: calc(0.0946 * var(--button-u));
-  left: calc(-0.1336 * var(--button-u));
 }
 
 .orb-stage {

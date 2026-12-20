@@ -139,7 +139,7 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
     <div className="feature-backdrop" data-variant={variant} ref={backdropRef} aria-hidden="true">
       <img
         className="node-background pointer-events-none absolute max-w-none"
-        src="/assets/5505c6f59aa07770.svg"
+        src="/assets/5505c6f59aa07770.svg?theme=aqua-v2"
         alt=""
       />
       {(["right", "left"] as const).map((side) => {
@@ -157,7 +157,7 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
             <img
               className="backdrop-glow"
               src={
-                side === "right" ? "/assets/db9ec235993be8c1.svg" : "/assets/61fcb3e3cef2441a.svg"
+                side === "right" ? "/assets/db9ec235993be8c1.svg?theme=aqua-v2" : "/assets/61fcb3e3cef2441a.svg?theme=aqua-v2"
               }
               style={{ "--x": glow[0], "--y": glow[1] } as CSSProperties}
               alt=""

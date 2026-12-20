@@ -5,59 +5,49 @@
 - **`index.html` + `vite.config.ts` + `.figma/make/site.json`**:
   - `vite.config.ts` uses `figmaSiteConfiguration` to inject `title` (`"NODE"`), `description`, and `icons.icon` (`"/favicon.png"`) from `.figma/make/site.json` into the HTML comment slots in `index.html`.
   - Tailwind CSS v4 is integrated via `@tailwindcss/vite` and imported in `src/index.css`.
+  - `src/index.css` defines self-hosted `@font-face` rules for `Google Sans` (Regular/Medium/Bold) and `Lequire`, and maps `--font-sans`, `--font-body`, and `--font-display` in `@theme` so `Google Sans` is used everywhere `Lequire` is not explicitly applied.
 
 ## 2. Application Flow (`src/App.tsx`)
 
 `App` renders two layers on initial load:
 1. `IntroExperience` (mounted while `showIntro` is `true`), fixed over the viewport (`z-index: 100`).
-2. `<main className="node-page" id="home">` containing:
-   - `.composition`: `Header`, `.hero` (`CONNECT | BUILD | LAUNCH`, copy, `Explore` CTA), and `Orb`.
-   - `EventsOverview` (`#events`).
-   - `ExecutionOverview` (`#execution`).
+2. `.node-page` containing `<main id="home">` and `<SiteFooter />`:
+   - `.composition`: `Header` (`Home`, `Community`, `Programs`, `Team`, `Events`, plus `Login`/`Signup`), `.hero` (`CONNECT | BUILD | LAUNCH`, copy, `Explore` CTA), and `Orb`.
+   - `EventsOverview` (`#events`)
+   - `ExecutionEngine`
+   - `WhatWeDoSection` (`#what-we-do`)
+   - `VisionMissionSection` (`#about-us`)
+   - `WhatWeOfferSection` (`#what-we-offer`)
+   - `FaqSection` (`#faq`)
+   - `ContactSection` (`#contact`)
+   - `SiteFooter`
+3. `SectionReveal`: Observes `.node-page [data-scroll-reveal]` elements with `IntersectionObserver`, transitioning `data-reveal-state` from `"pending"` to `"entered"` to trigger `section-content-enter` animations.
 
 When `IntroExperience` finishes its animation sequence, it applies `.exiting` (opacity/scale/blur transition over `750ms`), restores document scroll, and invokes `onComplete()` to unmount itself.
 
 ## 3. Intro Experience (`src/IntroExperience.tsx`, `src/intro.css`, `src/introBadges.ts`)
 
 - **Scroll Locking**: Sets `document.documentElement.style.overflow = "hidden"` and `document.body.style.overflow = "hidden"` on mount, restoring previous values on cleanup.
-- **Rendering Backend**:
-  - Attempts to initialize a `webgl2` context using inline vertex/fragment shaders (instanced `TRIANGLE_STRIP` ribbons, `TRIANGLE_STRIP` cross-links, and `POINTS` nodes).
-  - Falls back to a 2D Canvas renderer (`drawCanvas`) if WebGL2 is unavailable or if `webglcontextlost` fires.
-- **Camera & Badge Timeline**:
-  - `allStops` binds 6 embedded SVG badges (`introBadges`) and 3 cloned group badges to specific `(row, slot)` points on the 3D wave surface.
-  - `updateShot` drives camera zoom (`zoom`), aim (`aimX`, `aimY`), and spin (`spin`) across `SHOT.groupMove`, `SHOT.groupArrival`, `SHOT.wide`, and `SHOT.end`.
-- **Morph & Logo Reveal**:
-  - At `clock >= SHOT.end`, `.morph.ending` contracts the orb into a white disc (`intro-contract` / `intro-white-disc`).
-  - On `animationend` of `intro-contract`, `finishMorph()` triggers `.intro-node-logo.reveal`, animating the `O` ring sweep (`o-reveal-arc`), dot handoff, and staggered `N`, `D`, `E` letter entrances before exiting to the homepage.
-- **Reduced Motion**: Under `prefers-reduced-motion: reduce`, skips the WebGL morph and transitions directly after a short logo display.
+- **Rendering Backend**: Initializes a `webgl2` context with inline shaders (or falls back to 2D Canvas on unsupported/lost contexts).
+- **Badge Stops**: `introBadges` binds the first three sequential stops (`Community`, `Product`, `Networking` PNGs in `public/assets/badges/`) and three grouped SVG badges to points on the 3D wave surface.
+- **Morph & Logo Reveal**: Contracts into a white disc and reveals the animated `NODE` SVG wordmark before exiting. Under `prefers-reduced-motion: reduce`, skips the WebGL morph.
 
-## 4. Hero Half-Orb (`src/Orb.tsx`, `src/orbRenderer.ts`, `src/orb.vert.glsl`, `src/orb.frag.glsl`)
+## 4. Hero Half-Orb & Dynamic Rib Backdrop
 
-- **Lifecycle**: `Orb.tsx` observes `.orb-stage` with `ResizeObserver`, handles `visibilitychange` and `prefers-reduced-motion`, and manages `webglcontextlost` / `webglcontextrestored`.
-- **Scale Synchronization**: Computes `unit = Math.min(1.25, Math.max(0.5, stage.clientWidth / 1280)) * ratio`, matching `--orb-u` in `src/index.css` so WebGL2, Canvas 2D, and the fallback `<img>` stay aligned across viewports.
-- **Draw Passes (`createWebGLRenderer`)**:
-  - `layer = 0`: `72` latitude ribbons (`240` segments).
-  - `layer = 1`: inter-row diagonal connectors.
-  - `layer = 2`: glowing white/neon-green points.
+- **Hero Half-Orb (`src/Orb.tsx`, `src/orbRenderer.ts`, `src/orb.vert.glsl`, `src/orb.frag.glsl`)**: Observes `.orb-stage` with `ResizeObserver`, synchronizes scale with `--orb-u`, and renders `72` latitude ribbons, diagonal connectors, and glowing points.
+- **Dynamic Glass-Rib Backdrop (`src/FeatureBackdrop.tsx`, `src/feature-screens.css`)**: Shared by `EventsOverview` and `ExecutionEngine`, dynamically adding/removing outer glass ribs on viewports wider than `1280px`.
 
-## 5. Responsive Scaling System (`src/index.css`, `src/feature-screens.css`)
+## 5. WebGL2 Ambient Background & 3D Three.js Sections
 
-The layout uses a container-query unit (`container-type: inline-size` on `.node-page`) derived from the `1280px` reference frame (`0.078125cqw = 100cqw / 1280`):
-
-- **Base & Clamped Units**:
-  - `--u: min(0.078125cqw, 1px)`
-  - `--header-u: clamp(0.76px, var(--u), 1px)` (switches to a 2-row grid with `clamp(0.68px, 0.215cqw, 0.88px)` at `<= 860px`)
-  - `--title-u: max(var(--u), min(0.098cqw, 0.52px))` (prevents the hero title from shrinking below readable size on `320px–530px` phones)
-  - `--button-u: clamp(0.8px, var(--u), 1px)`
-  - `--orb-u: clamp(0.5px, 0.078125cqw, 1.25px)`
-  - `--card-u`: `clamp(0.75px, var(--u), 1px)` above `768px` and `min(0.189cqw, 0.75px)` at `<= 767px` for a zero-jump transition across the breakpoint.
-- **Breakpoints**:
-  - `<= 960px`: `ExecutionOverview` switches from absolute 3-note positioning around `.execution-art` to a centered stacked grid (`.execution-notes`).
-  - `<= 860px`: `Header` switches to a 2-row layout and `.orb-stage` adjusts its vertical start.
-  - `<= 767px`: Mobile spacing and typography adjustments.
-
-## 6. Dynamic Glass-Rib Backdrop (`src/FeatureBackdrop.tsx`, `src/feature-screens.css`)
-
-- Both `EventsOverview` (`variant="events"`, bottom-anchored) and `ExecutionOverview` (`variant="execution"`, top-anchored with `--flip-y: -1`) render `FeatureBackdrop` so the inner 14 ribs per side meet seamlessly at the section boundary using the original SVG masks.
-- On viewports wider than `1280px`, a `ResizeObserver` measures `.feature-screen` vs `.feature-backdrop` and dynamically adds outer ribs (`step: +49` on right, `step: -50.235` on left) inside `.backdrop-extra`, removing them again when the viewport shrinks to `<= 1280px`.
-- `.backdrop-extra` spans `width: 100cqw` with a vertical `mask-image` fade so overflow ribs extend edge-to-edge without horizontal clipping or hard tip edges.
+- **`NodeAmbient` (`src/components/node-ambient.js`, `src/components/AmbientBackground.tsx`)**:
+  - Full-section WebGL2 simplex-noise + FBM fluid gradient mounted at layer `0` behind `WhatWeDoSection`, `VisionMissionSection`, `WhatWeOfferSection`, `FaqSection`, and `ContactSection`.
+  - Automatically pauses when offscreen/hidden or under `prefers-reduced-motion`, and cleans up WebGL resources on unmount.
+- **`WhatWeDoSection` (`src/WhatWeDoSection.tsx`)**:
+  - Uses a `200px` top black-dissolve gradient overlay (`#000000` → `transparent`) at `z-[1]` to blend seamlessly from `ExecutionEngine`, and anchors the 3D cube sculpture evenly cropped at the bottom-right corner.
+- **`VisionMissionSection` (`src/VisionMissionSection.tsx`, `src/vision-mission.css`, `src/components/OrbitalGlassDiscs.js`)**:
+  - Renders 10 Three.js `MeshPhysicalMaterial` frosted emerald-teal glass discs (`backgroundTransparency={true}`) on the left, right-aligned `VISION` / `MISSION` blocks, and centered **The Impact We Want to Create** copy.
+- **`WhatWeOfferSection` (`src/WhatWeOfferSection.tsx`, `src/components/KineticRibbon.js`)**:
+  - Uses a sticky viewport stage inside a scroll-driven track (`STEP_VH = 0.7`) to advance 5 offering tabs.
+  - Renders a full-width Three.js `KineticRibbon` (`backgroundOpacity={0}`) behind the icon rail with `opacity-55` and a radial `maskImage` (`rgba(0,0,0,0.22)` at center → `1` at outer edges) plus `drop-shadow` on each icon for legibility.
+- **`FaqSection` & `ContactSection` (`src/FaqSection.tsx`, `src/ContactSection.tsx`)**:
+  - Both sit on `#0d0d0d` with `AmbientBackground` and `Google Sans` typography; `FaqSection` uses CSS grid-row transitions for accessible accordion expansion, and `ContactSection` provides controlled form state (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).

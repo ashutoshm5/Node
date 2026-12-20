@@ -230,7 +230,7 @@ export default function ExecutionEngine() {
             key={step.label}
           >
             <h3>
-              <img src={`/assets/execution-engine/${step.artwork}.svg`} alt={step.label} />
+              <img src={`/assets/execution-engine/${step.artwork}.svg?theme=aqua-v2`} alt={step.label} />
             </h3>
             <p>{step.description}</p>
           </div>

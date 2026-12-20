@@ -3,7 +3,7 @@
   inset: 0;
   z-index: 100;
   background: #000;
-  color: #e4ece8;
+  color: #e8eceb;
   --logo-w: min(64vw, 105dvmin, 840px);
   display: grid;
   place-items: center;
@@ -42,7 +42,7 @@
   border-radius: 50%;
   background:
     radial-gradient(ellipse at 31% 23%, rgba(255, 255, 255, 0.75), transparent 46%),
-    radial-gradient(circle at 38% 33%, #fff 0%, #fcfdfd 31%, #edf1f0 58%, #c4cecb 80%, #e2e8e6 100%);
+    radial-gradient(circle at 38% 33%, #fff 0%, #fcfdfd 31%, #eff1f1 58%, #c9cecd 80%, #e5e8e8 100%);
   opacity: 0;
 }
 

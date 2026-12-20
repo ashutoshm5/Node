@@ -1,3 +1,4 @@
+import { orbPointColor, orbAquaGLSL } from "./orbTheme";
 import { useEffect, useRef, useState } from "react";
 import { introBadges } from "./introBadges";
 import "./intro.css";
@@ -109,8 +110,8 @@ in float strandWeight;
 in float studioLight;
 out vec4 pixel;
 
-const vec3 neon = vec3(57., 255., 20.) / 255.;
-const vec3 white = vec3(0.98, 1., 0.99);
+const vec3 aqua = ${orbAquaGLSL};
+const vec3 white = vec3(0.98, 1., 1.);
 
 void main() {
   float d = abs(crossSection);
@@ -119,7 +120,7 @@ void main() {
   float aa = clamp(fwidth(d) * 0.5, 0.008, 0.45);
   float core = 1. - smoothstep(coreWidth - aa, coreWidth + aa, d);
   float glow = exp(-5. * d * d) * (1. - smoothstep(0.72, 1., d));
-  vec3 color = mix(neon, white, smoothstep(-0.97, -0.30, colorPhase));
+  vec3 color = mix(aqua, white, smoothstep(-0.97, -0.30, colorPhase));
   float intensity = mix(0.035, 1., depth) * strandWeight * studioLight;
   float brightness = layer == 2 ? 1.32 : (layer == 1 ? 0.19 : 0.59);
   pixel = vec4(color * intensity * brightness * (core + 0.24 * glow), 1.);
@@ -275,7 +276,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
         depth,
         blend,
         strength: (0.035 + 0.965 * facing * facing * (3 - 2 * facing)) * studioLight,
-        color: `rgb(${Math.round(57 + 193 * blend)},255,${Math.round(20 + 232 * blend)})`,
+        color: orbPointColor(blend),
       };
     }
 
@@ -344,16 +345,16 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
     }
 
     badgeLayer.replaceChildren();
-    const badges = introBadges.map(([green, src]) => {
+    const badges = introBadges.map(([accent, src]) => {
       const image = new Image();
       image.src = src;
       image.alt = "";
       badgeLayer.append(image);
-      return { green, image };
+      return { accent, image };
     });
 
     interface Stop {
-      badge: { green: boolean; image: HTMLImageElement };
+      badge: { accent: boolean; image: HTMLImageElement };
       target: readonly [number, number];
       show?: number;
       hide?: number;
@@ -383,7 +384,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
     const copies: Stop[] = group.map(({ badge }, i) => {
       const image = badge.image.cloneNode(false) as HTMLImageElement;
       badgeLayer.append(image);
-      return { badge: { green: badge.green, image }, target: copyTargets[i] };
+      return { badge: { accent: badge.accent, image }, target: copyTargets[i] };
     });
     const allStops: Stop[] = [...stops, ...group, ...copies];
 
@@ -397,7 +398,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
         for (let slot = 0; slot < count; slot++) {
           const longitude = (TAU * (slot + offset)) / count;
           const node = project(longitude, latitude);
-          if (node.depth < 0.6 || (stop.badge.green ? node.blend > 0.15 : node.blend < 0.85)) {
+          if (node.depth < 0.6 || (stop.badge.accent ? node.blend > 0.15 : node.blend < 0.85)) {
             continue;
           }
           if (allStops.some((s) => s.row === row && s.slot === slot)) continue;

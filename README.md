@@ -1,21 +1,28 @@
 # NODE
 
-Interactive web experience for **NODE**, built with React 19, TypeScript, Vite 8, Tailwind CSS v4, and custom WebGL2 shaders.
+Interactive web experience for **NODE**, built with React 19, TypeScript, Vite 8, Tailwind CSS v4, Three.js, and custom WebGL2 shaders.
 
 ## Features
 
-- **WebGL2 Intro Sequence (`IntroExperience`)**: Full-screen animated wave orb with node-tracking badges, contract-to-dot morph, SVG NODE logo reveal, scroll lock during playback, and a smooth transition into the homepage (with a 2D Canvas fallback and `prefers-reduced-motion` support).
-- **Hero & Rotating Half-Orb (`App`, `Orb`)**: Fluid typography and navigation header paired with a continuously rotating WebGL2 half-orb (`orb.vert.glsl` / `orb.frag.glsl`) and 2D Canvas / static image fallbacks.
+- **WebGL2 Intro Sequence (`IntroExperience`)**: Full-screen animated wave orb with node-tracking badges (`Community`, `Product`, `Networking`), contract-to-dot morph, SVG NODE logo reveal, scroll lock during playback, and a smooth transition into the homepage (with a 2D Canvas fallback and `prefers-reduced-motion` support).
+- **Hero & Rotating Half-Orb (`App`, `Orb`)**: Fluid typography (`Lequire` + `Google Sans`) and navigation header paired with a continuously rotating WebGL2 half-orb (`orb.vert.glsl` / `orb.frag.glsl`) and 2D Canvas / static image fallbacks.
 - **Upcoming Summits & Sprints (`EventsOverview`)**: Interactive 3-card stacked deck with grayscale/active transitions and keyboard/ARIA support.
-- **Built for Execution (`ExecutionOverview`)**: Editorial visual composition that adapts from a 3-note desktop layout to a stacked tablet/mobile layout.
-- **Dynamic Glass-Rib Backdrop (`FeatureBackdrop`)**: Seamlessly joins the Events and Execution sections and dynamically adds/removes outer glass ribs on viewports wider than `1280px`.
+- **Execution Engine (`ExecutionEngine`)**: Interactive execution gauge and step-driven workflow section with dynamic glass-rib backdrop (`FeatureBackdrop`).
+- **What We Do (`WhatWeDoSection`)**: Editorial overview (`What is NODE`, `Why NODE`, `A Community Without Disciplinary Boundaries`) over a `NodeAmbient` WebGL2 fluid background with a top black-dissolve blend and bottom-right 3D sculpture.
+- **Vision, Mission & Impact (`VisionMissionSection`)**: Right-aligned `VISION` and `MISSION` blocks, centered **The Impact We Want to Create** narrative, `NodeAmbient` WebGL2 background, and 3D `OrbitalGlassDiscs` sculpture.
+- **What We Offer (`WhatWeOfferSection`)**: Scroll-pinned 5-tab offerings rail (`Community & Networking`, `Events & Workshops`, `Resources & Knowledge Sharing`, `Project Building`, `Campus Network`) backed by a masked 3D `KineticRibbon` and `AmbientBackground`.
+- **FAQ (`FaqSection`)**: Accessible interactive accordion over `AmbientBackground` with pointer-hover, click, and keyboard (`Escape`) support.
+- **Contact (`ContactSection`)**: Dark-themed contact form (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`) over `AmbientBackground`.
+- **Scroll Reveals & Footer (`SectionReveal`, `SiteFooter`)**: IntersectionObserver-driven `data-scroll-reveal` entrance animations across sections and a structured ecosystem footer.
 
 ## Tech Stack
 
 - **Framework**: React 19 (`react`, `react-dom`)
 - **Language**: TypeScript 5.7
+- **3D & Shaders**: Three.js (`three`), custom WebGL2 shaders (`NodeAmbient`, `IntroExperience`, `Orb`)
 - **Build Tool**: Vite 8 (`@vitejs/plugin-react`)
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + custom CSS (`src/index.css`, `src/feature-screens.css`, `src/intro.css`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + custom CSS (`src/index.css`, `src/feature-screens.css`, `src/intro.css`, `src/vision-mission.css`, `src/site-footer.css`)
+- **Fonts**: `Google Sans` (default sans/body) and `Lequire` (display headings), self-hosted in `public/fonts/`
 - **Formatting**: `oxfmt`
 
 ## Getting Started
@@ -43,27 +50,42 @@ npm run format
 ## Project Structure
 
 ```text
-├── .figma/make/site.json      # Document title ("NODE"), description, and favicon config
-├── index.html                 # Vite HTML entry shell
+├── .figma/make/site.json            # Document title ("NODE"), description, and favicon config
+├── index.html                       # Vite HTML entry shell
 ├── public/
-│   ├── assets/                # SVGs and PNGs for logos, backgrounds, masks, and photos
-│   ├── fonts/                 # Google Sans and Lequire font files
-│   └── favicon.png            # Browser tab icon
+│   ├── assets/                      # SVGs, PNGs, and intro badge PNGs (public/assets/badges/)
+│   ├── fonts/                       # Google Sans and Lequire font files
+│   └── favicon.png                  # Browser tab icon
 ├── src/
-│   ├── main.tsx               # React root mount
-│   ├── App.tsx                # Intro gate, Header, Hero, and section composition
-│   ├── IntroExperience.tsx    # Full-screen WebGL2/Canvas2D intro & logo reveal
-│   ├── introBadges.ts         # Embedded SVG badge assets for the intro sequence
-│   ├── intro.css              # Scoped intro overlay & keyframe animations
-│   ├── Orb.tsx                # Hero half-orb lifecycle & ResizeObserver
-│   ├── orbRenderer.ts         # WebGL2 & Canvas2D renderers for the hero orb
-│   ├── orb.vert.glsl          # Hero orb vertex shader
-│   ├── orb.frag.glsl          # Hero orb fragment shader
-│   ├── EventsOverview.tsx     # Interactive stacked event cards section
-│   ├── ExecutionOverview.tsx  # Execution overview section
-│   ├── FeatureBackdrop.tsx    # Dynamic glass-rib & glow backdrop
-│   ├── index.css              # Base tokens, header, hero, and orb layout styles
-│   └── feature-screens.css    # Events, Execution, and dynamic rib backdrop styles
+│   ├── main.tsx                     # React root mount & global node-ambient registration
+│   ├── App.tsx                      # Intro gate, Header, Hero, and page section composition
+│   ├── IntroExperience.tsx          # Full-screen WebGL2/Canvas2D intro & logo reveal
+│   ├── introBadges.ts               # Intro badge asset paths & SVG data URIs
+│   ├── intro.css                    # Scoped intro overlay & keyframe animations
+│   ├── Orb.tsx                      # Hero half-orb lifecycle & ResizeObserver
+│   ├── orbRenderer.ts               # WebGL2 & Canvas2D renderers for the hero orb
+│   ├── orb.vert.glsl                # Hero orb vertex shader
+│   ├── orb.frag.glsl                # Hero orb fragment shader
+│   ├── EventsOverview.tsx           # Interactive stacked event cards section
+│   ├── ExecutionEngine.tsx          # Execution engine section
+│   ├── FeatureBackdrop.tsx          # Dynamic glass-rib & glow backdrop
+│   ├── WhatWeDoSection.tsx          # What We Do section with top black dissolve & WebGL2 backdrop
+│   ├── VisionMissionSection.tsx     # Vision, Mission & Impact section with OrbitalGlassDiscs
+│   ├── WhatWeOfferSection.tsx       # Scroll-pinned offerings rail with KineticRibbon
+│   ├── FaqSection.tsx               # Interactive FAQ accordion with WebGL2 backdrop
+│   ├── ContactSection.tsx           # Dark-themed contact form section
+│   ├── SiteFooter.tsx               # Ecosystem footer
+│   ├── SectionReveal.tsx            # IntersectionObserver scroll-reveal controller
+│   ├── components/
+│   │   ├── AmbientBackground.tsx    # React wrapper for NodeAmbient WebGL2 fluid background
+│   │   ├── KineticRibbon.js/.d.ts   # Three.js instanced 3D ribbon behind What We Offer icons
+│   │   ├── OrbitalGlassDiscs.js/.d.ts # Three.js frosted glass disc ring for Vision & Mission
+│   │   ├── NodeLogo.tsx             # Inline NODE SVG wordmark
+│   │   └── node-ambient.js          # Reusable WebGL2 simplex-noise fluid background
+│   ├── index.css                    # Theme font tokens, base styles, header, hero, and reveal keyframes
+│   ├── feature-screens.css          # Events, Execution, and dynamic rib backdrop styles
+│   ├── vision-mission.css           # Scoped Vision, Mission & Impact layout styles
+│   └── site-footer.css              # Footer layout styles
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
