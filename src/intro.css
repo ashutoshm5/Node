@@ -72,14 +72,17 @@
   pointer-events: none;
 }
 
-.intro-overlay .node-badges img {
+.intro-overlay .node-badges > * {
   position: absolute;
   left: 0;
   top: 0;
-  height: auto;
-  max-width: none;
   transform-origin: center;
   opacity: 0;
+}
+
+.intro-overlay .node-badges > img {
+  height: auto;
+  max-width: none;
 }
 
 .intro-overlay .morph.finished .node-badges,

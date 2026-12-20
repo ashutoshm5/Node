@@ -344,17 +344,111 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
       }
     }
 
+    interface PillSpec {
+      accent: boolean;
+      label: string;
+      icon: string;
+      variant: "teal" | "gray";
+      pillWidth: number;
+      iconSize: number;
+    }
+
+    const pillSpecs: ReadonlyArray<PillSpec> = [
+      {
+        accent: true,
+        label: "Community",
+        icon: "/assets/026f1f9271e2aa9c.png",
+        variant: "teal",
+        pillWidth: 685.58,
+        iconSize: 73,
+      },
+      {
+        accent: false,
+        label: "Product",
+        icon: "/assets/6dff1cce86278a40.png",
+        variant: "gray",
+        pillWidth: 570,
+        iconSize: 71,
+      },
+      {
+        accent: true,
+        label: "Networking",
+        icon: "/assets/5f898a435a83aed8.png",
+        variant: "teal",
+        pillWidth: 685.58,
+        iconSize: 71,
+      },
+    ];
+
+    const em = (px: number) => `${px / 10}em`;
+
+    function buildPillElement(spec: PillSpec): { el: HTMLElement; iconImg: HTMLImageElement; designWidth: number } {
+      const isTeal = spec.variant === "teal";
+      const outer = document.createElement("div");
+      outer.className = `inline-flex shrink-0 items-center justify-center rounded-full border-solid border-[#ffffff61]`;
+      outer.style.borderWidth = em(isTeal ? 1.66 : 1);
+      outer.style.padding = `${em(26.6)} ${em(31.4)}`;
+
+      const pill = document.createElement("span");
+      pill.className = isTeal
+        ? "flex items-center rounded-full bg-gradient-to-b from-[#005449f5] to-[#00f4d4f5] to-[99.99%]"
+        : "flex items-center rounded-full bg-gradient-to-b from-[#9b9b9bf5] to-[#fffffff5] to-[84.787%]";
+      pill.style.width = em(spec.pillWidth);
+      pill.style.height = em(192.56);
+      pill.style.paddingLeft = em(28);
+
+      const circle = document.createElement("span");
+      circle.className = isTeal
+        ? "flex shrink-0 items-center justify-center rounded-full bg-[#00c5ab] border-[#ffffff61] border-solid shadow-[0_0.4em_0.92em_0_#00000040]"
+        : "flex shrink-0 items-center justify-center rounded-full bg-[#434343] shadow-[0_0.4em_1.08em_0_#000000a3]";
+      circle.style.width = em(142.177);
+      circle.style.height = em(144);
+      if (isTeal) circle.style.borderWidth = em(1.513);
+
+      const iconWrap = document.createElement("span");
+      iconWrap.style.width = em(spec.iconSize);
+      iconWrap.style.height = em(spec.iconSize);
+
+      const iconImg = new Image();
+      iconImg.src = spec.icon;
+      iconImg.alt = "";
+      iconImg.className = "block size-full object-contain pointer-events-none";
+
+      const textSpan = document.createElement("span");
+      textSpan.className = `flex-1 whitespace-nowrap text-center not-italic leading-[1.06] ${isTeal ? "text-white" : "text-black"}`;
+      textSpan.style.fontFamily = "'Google Sans', sans-serif";
+      textSpan.style.fontWeight = "400";
+      textSpan.style.fontSize = em(79.096);
+      textSpan.style.paddingRight = em(12);
+      textSpan.textContent = spec.label;
+
+      iconWrap.append(iconImg);
+      circle.append(iconWrap);
+      pill.append(circle, textSpan);
+      outer.append(pill);
+
+      return { el: outer, iconImg, designWidth: spec.pillWidth + 62.8 };
+    }
+
     badgeLayer.replaceChildren();
-    const badges = introBadges.map(([accent, src]) => {
+    const decodeTargets: HTMLImageElement[] = [];
+    const badges = introBadges.map(([accent, src], index) => {
+      if (index < pillSpecs.length) {
+        const { el, iconImg, designWidth } = buildPillElement(pillSpecs[index]);
+        badgeLayer.append(el);
+        decodeTargets.push(iconImg);
+        return { accent: pillSpecs[index].accent, image: el, designWidth };
+      }
       const image = new Image();
       image.src = src;
       image.alt = "";
       badgeLayer.append(image);
-      return { accent, image };
+      decodeTargets.push(image);
+      return { accent, image, designWidth: 0 };
     });
 
     interface Stop {
-      badge: { accent: boolean; image: HTMLImageElement };
+      badge: { accent: boolean; image: HTMLElement; designWidth: number };
       target: readonly [number, number];
       show?: number;
       hide?: number;
@@ -382,9 +476,9 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
       [-0.4, 0.2],
     ];
     const copies: Stop[] = group.map(({ badge }, i) => {
-      const image = badge.image.cloneNode(false) as HTMLImageElement;
+      const image = badge.image.cloneNode(false) as HTMLElement;
       badgeLayer.append(image);
-      return { badge: { accent: badge.accent, image }, target: copyTargets[i] };
+      return { badge: { accent: badge.accent, image, designWidth: badge.designWidth }, target: copyTargets[i] };
     });
     const allStops: Stop[] = [...stops, ...group, ...copies];
 
@@ -479,7 +573,14 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
           if (reveal === 0) return;
           const sx = w / 2 + (points[i].x - aimX) * radius;
           const sy = h / 2 + (points[i].y - aimY) * radius;
-          image.style.width = `${grouped ? (labelWidth * image.naturalWidth) / 733 : Math.min(w * 0.67, h * 0.58, 344)}px`;
+          if (grouped && image instanceof HTMLImageElement) {
+            image.style.width = `${(labelWidth * image.naturalWidth) / 733}px`;
+          } else if (!grouped && stop.badge.designWidth > 0) {
+            const targetWidth = Math.min(w * 0.67, h * 0.58, 344);
+            image.style.fontSize = `${(targetWidth * 10) / stop.badge.designWidth}px`;
+          } else {
+            image.style.width = `${Math.min(w * 0.67, h * 0.58, 344)}px`;
+          }
           const scale = grouped ? Math.pow(zoom / SHOT.magnification, 0.67) : 0.92 + 0.08 * reveal;
           if (!grouped) {
             const insetX = 48 * (1 - reveal);
@@ -640,7 +741,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
     if (reducedMotion.matches) {
       finishMorph();
     } else {
-      Promise.all(badges.map(({ image }) => image.decode()))
+      Promise.all(decodeTargets.map((image) => image.decode()))
         .then(() => {
           if (finished) return;
           if (gl) initialize();
