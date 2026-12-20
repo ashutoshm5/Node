@@ -130,10 +130,10 @@ const ROWS = 72;
 const SLOTS_PER_ROW = 44;
 const TAU = 2 * Math.PI;
 const SHOT = {
-  groupMove: 5.08,
-  groupArrival: 5.79,
-  wide: 7.03,
-  end: 8.53,
+  groupMove: 0.75,
+  groupArrival: 1.46,
+  wide: 2.7,
+  end: 4.2,
   magnification: 9.5,
 } as const;
 
@@ -459,12 +459,12 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
     }
 
     const stops: Stop[] = [
-      { badge: badges[0], target: [-0.26, 0.1], show: 0.28, hide: 1.4 },
-      { badge: badges[1], target: [0.04, 0.02], show: 2.03, hide: 3.08 },
-      { badge: badges[2], target: [0.31, 0.23], show: 3.72, hide: 4.85 },
+      { badge: badges[0], target: [-0.26, 0.1], show: 0.12, hide: 0.24 },
+      { badge: badges[1], target: [0.04, 0.02], show: 0.32, hide: 0.44 },
+      { badge: badges[2], target: [0.31, 0.23], show: 0.52, hide: 0.62 },
     ];
-    const revealTime = 0.22;
-    const moveLead = 0.13;
+    const revealTime = 0.08;
+    const moveLead = 0.03;
     const group: Stop[] = [
       { badge: badges[3], target: [-0.25, -0.16] },
       { badge: badges[4], target: [0.09, 0.25] },
