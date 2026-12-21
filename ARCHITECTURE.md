@@ -46,8 +46,8 @@ When `IntroExperience` finishes its animation sequence, it applies `.exiting` (o
   - Uses a `200px` top black-dissolve gradient overlay (`#000000` → `transparent`) at `z-[1]` to blend seamlessly from `ExecutionEngine`, and anchors the 3D cube sculpture evenly cropped at the bottom-right corner.
 - **`VisionMissionSection` (`src/VisionMissionSection.tsx`, `src/vision-mission.css`, `src/components/OrbitalGlassDiscs.js`)**:
   - Renders 10 Three.js `MeshPhysicalMaterial` frosted emerald-teal glass discs (`backgroundTransparency={true}`) on the left, right-aligned `VISION` / `MISSION` blocks, and centered **The Impact We Want to Create** copy.
-- **`WhatWeOfferSection` (`src/WhatWeOfferSection.tsx`, `src/components/KineticRibbon.js`)**:
-  - Uses a sticky viewport stage inside a scroll-driven track (`STEP_VH = 0.7`) to advance 5 offering tabs.
-  - Renders a full-width Three.js `KineticRibbon` (`backgroundOpacity={0}`) behind the icon rail with `opacity-55` and a radial `maskImage` (`rgba(0,0,0,0.22)` at center → `1` at outer edges) plus `drop-shadow` on each icon for legibility.
+- **`WhatWeOfferSection` (`src/WhatWeOfferSection.tsx`, `src/what-we-offer.css`)**:
+  - Renders five die-cut ticket pass cards (`Community & Networking`, `Events & Workshops`, `Project Building`, `Resources & Knowledge Sharing`, `Campus Network`) and their accompanying descriptions over `AmbientBackground`.
+  - Uses `data-scroll-reveal="intro"` on the header and `data-scroll-reveal="rise"` with staggered `70ms` delays across the five pass columns.
 - **`FaqSection` & `ContactSection` (`src/FaqSection.tsx`, `src/ContactSection.tsx`)**:
   - Both sit on `#0d0d0d` with `AmbientBackground` and `Google Sans` typography; `FaqSection` uses CSS grid-row transitions for accessible accordion expansion, and `ContactSection` provides controlled form state (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).
