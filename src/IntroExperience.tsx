@@ -130,10 +130,10 @@ const ROWS = 72;
 const SLOTS_PER_ROW = 44;
 const TAU = 2 * Math.PI;
 const SHOT = {
-  groupMove: 3.4,
-  groupArrival: 4.11,
-  wide: 5.35,
-  end: 6.85,
+  groupMove: 2.65,
+  groupArrival: 3.36,
+  wide: 4.6,
+  end: 6.1,
   magnification: 9.5,
 } as const;
 
@@ -159,7 +159,7 @@ export default function IntroExperience({ onReveal, onComplete }: { onReveal: ()
     exitStartedRef.current = true;
     setExiting(true);
     onReveal();
-    exitTimerRef.current = window.setTimeout(onComplete, 250);
+    exitTimerRef.current = window.setTimeout(onComplete, 760);
   }
 
   useEffect(() => {
@@ -224,7 +224,7 @@ export default function IntroExperience({ onReveal, onComplete }: { onReveal: ()
       cancelAnimationFrame(frame);
       revealTimer = window.setTimeout(
         triggerExit,
-        reducedMotion.matches ? 0 : 790,
+        reducedMotion.matches ? 0 : 2450,
       );
     }
 
@@ -461,12 +461,12 @@ export default function IntroExperience({ onReveal, onComplete }: { onReveal: ()
     }
 
     const stops: Stop[] = [
-      { badge: badges[0], target: [-0.26, 0.1], show: 0.2, hide: 1.0 },
-      { badge: badges[1], target: [0.04, 0.02], show: 1.3, hide: 2.1 },
-      { badge: badges[2], target: [0.31, 0.23], show: 2.4, hide: 3.2 },
+      { badge: badges[0], target: [-0.26, 0.1], show: 0.15, hide: 0.8 },
+      { badge: badges[1], target: [0.04, 0.02], show: 0.98, hide: 1.63 },
+      { badge: badges[2], target: [0.31, 0.23], show: 1.8, hide: 2.45 },
     ];
-    const revealTime = 0.18;
-    const moveLead = 0.11;
+    const revealTime = 0.15;
+    const moveLead = 0.09;
     const group: Stop[] = [
       { badge: badges[3], target: [-0.25, -0.16] },
       { badge: badges[4], target: [0.09, 0.25] },
@@ -638,7 +638,7 @@ export default function IntroExperience({ onReveal, onComplete }: { onReveal: ()
         activeCanvas.width = width;
         activeCanvas.height = height;
       }
-      if (lastTime) clock += Math.max(0, (now - lastTime) / 1000) * (SHOT.end / 1.3);
+      if (lastTime) clock += Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
       updateShot(activeCanvas.clientWidth, activeCanvas.clientHeight);
       lastTime = now;
       if (useFlat) {
@@ -740,7 +740,7 @@ export default function IntroExperience({ onReveal, onComplete }: { onReveal: ()
     observer.observe(main);
     syncLogoMetrics();
 
-    const introDeadline = window.setTimeout(triggerExit, 2700);
+    const introDeadline = window.setTimeout(triggerExit, 15000);
     if (reducedMotion.matches) {
       triggerExit();
     } else {
