@@ -3,6 +3,7 @@ import { createCanvasRenderer, createWebGLRenderer, type OrbRenderer } from "./o
 
 export default function Orb() {
   const [activeRenderer, setActiveRenderer] = useState<OrbRenderer["kind"] | null>(null);
+  const [showFallback, setShowFallback] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const webglRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -53,6 +54,7 @@ export default function Orb() {
     function selectRenderer(next: OrbRenderer | undefined) {
       renderer?.dispose();
       renderer = next;
+      setShowFallback(!next);
       active = null;
       setActiveRenderer(null);
       refresh();
@@ -95,7 +97,9 @@ export default function Orb() {
       role="img"
       aria-label="An orb of connected white and aqua points"
     >
-      <img className="orb-fallback absolute max-w-none" src="/assets/orb-aqua.svg?theme=aqua-v2" alt="" />
+      {showFallback && (
+        <img className="orb-fallback absolute max-w-none" src="/assets/orb-aqua.svg?theme=aqua-v2" alt="" />
+      )}
       <canvas ref={webglRef} hidden={activeRenderer !== "webgl"} aria-hidden="true" />
       <canvas ref={canvasRef} hidden={activeRenderer !== "canvas"} aria-hidden="true" />
     </div>

@@ -10,6 +10,11 @@ const bankGeometry = {
 
 const FRAME_WIDTH = 1280;
 
+const executionGlows = {
+  left: "/assets/61fcb3e3cef2441a.svg?theme=aqua-v2",
+  right: "/assets/db9ec235993be8c1.svg?theme=aqua-v2",
+};
+
 const layers = {
   events: {
     right: {
@@ -103,6 +108,7 @@ const layers = {
 export default function FeatureBackdrop({ variant }: { variant: keyof typeof layers }) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const [extraCount, setExtraCount] = useState({ right: 0, left: 0 });
+  const [leftClip, setLeftClip] = useState(0);
 
   useEffect(() => {
     const el = backdropRef.current;
@@ -113,12 +119,15 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
       if (!el || !screen) return;
       const screenWidth = screen.clientWidth;
       const baseWidth = el.clientWidth;
-      if (!baseWidth || screenWidth <= baseWidth) {
+      if (!baseWidth) return;
+      const unit = baseWidth / FRAME_WIDTH;
+      const overflowEachSide = Math.max(0, (screenWidth - baseWidth) / 2 / unit);
+      setLeftClip((baseWidth - screenWidth) / 2 / unit);
+
+      if (!overflowEachSide) {
         setExtraCount((prev) => (prev.right === 0 && prev.left === 0 ? prev : { right: 0, left: 0 }));
         return;
       }
-      const unit = baseWidth / FRAME_WIDTH;
-      const overflowEachSide = (screenWidth - baseWidth) / 2 / unit;
       const next = {
         right: Math.ceil(overflowEachSide / bankGeometry.right.step) + 1,
         left: Math.ceil(overflowEachSide / Math.abs(bankGeometry.left.step)) + 1,
@@ -152,13 +161,22 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
           outerRib[1],
           outerRib[2],
         ]);
+        const softenLeftJoin = variant === "events" && side === "left" && extraRibs.length > 0;
+        const fadedRibs = variant === "events" && side === "left"
+          ? new Set(
+              [...ribs, ...extraRibs]
+                .map(([x]) => x)
+                .filter((x) => x + Math.abs(step) > leftClip)
+                .sort((a, b) => a - b)
+                .slice(0, 3),
+            )
+          : undefined;
+
         return (
           <div className="backdrop-bank" data-side={side} key={side}>
             <img
               className="backdrop-glow"
-              src={
-                side === "right" ? "/assets/db9ec235993be8c1.svg?theme=aqua-v2" : "/assets/61fcb3e3cef2441a.svg?theme=aqua-v2"
-              }
+              src={variant === "events" ? "/assets/events-glow.svg" : executionGlows[side]}
               style={{ "--x": glow[0], "--y": glow[1] } as CSSProperties}
               alt=""
             />
@@ -178,6 +196,8 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
                 {ribs.map(([x, y, height]) => (
                   <div
                     className="backdrop-rib"
+                    data-soft-fade={fadedRibs?.has(x) || undefined}
+                    data-glass-join={softenLeftJoin && x === outerRib[0] || undefined}
                     key={x}
                     style={{ "--x": x, "--y": y - maskY, "--height": height } as CSSProperties}
                   />
@@ -190,6 +210,8 @@ export default function FeatureBackdrop({ variant }: { variant: keyof typeof lay
                   {extraRibs.map(([x, y, height]) => (
                     <div
                       className="backdrop-rib"
+                      data-soft-fade={fadedRibs?.has(x) || undefined}
+                      data-glass-join={softenLeftJoin && x === extraRibs[0][0] || undefined}
                       key={x}
                       style={{ "--x": x, "--y": y - maskY, "--height": height } as CSSProperties}
                     />

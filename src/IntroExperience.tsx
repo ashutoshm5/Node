@@ -142,7 +142,7 @@ function ease(value: number) {
   return t * t * t * (10 + t * (-15 + 6 * t));
 }
 
-export default function IntroExperience({ onComplete }: { onComplete: () => void }) {
+export default function IntroExperience({ onReveal, onComplete }: { onReveal: () => void; onComplete: () => void }) {
   const [exiting, setExiting] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -151,13 +151,15 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
   const badgeLayerRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLOutputElement>(null);
+  const exitTimerRef = useRef(0);
   const exitStartedRef = useRef(false);
 
   function triggerExit() {
     if (exitStartedRef.current) return;
     exitStartedRef.current = true;
     setExiting(true);
-    window.setTimeout(onComplete, 760);
+    onReveal();
+    exitTimerRef.current = window.setTimeout(onComplete, 250);
   }
 
   useEffect(() => {
@@ -222,7 +224,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
       cancelAnimationFrame(frame);
       revealTimer = window.setTimeout(
         triggerExit,
-        reducedMotion.matches ? 600 : 2450,
+        reducedMotion.matches ? 0 : 790,
       );
     }
 
@@ -636,7 +638,7 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
         activeCanvas.width = width;
         activeCanvas.height = height;
       }
-      if (lastTime) clock += Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+      if (lastTime) clock += Math.max(0, (now - lastTime) / 1000) * (SHOT.end / 1.3);
       updateShot(activeCanvas.clientWidth, activeCanvas.clientHeight);
       lastTime = now;
       if (useFlat) {
@@ -738,25 +740,29 @@ export default function IntroExperience({ onComplete }: { onComplete: () => void
     observer.observe(main);
     syncLogoMetrics();
 
+    const introDeadline = window.setTimeout(triggerExit, 2700);
     if (reducedMotion.matches) {
-      finishMorph();
+      triggerExit();
     } else {
       Promise.all(decodeTargets.map((image) => image.decode()))
         .then(() => {
-          if (finished) return;
+          if (finished || exitStartedRef.current) return;
           if (gl) initialize();
           else useCanvasRenderer();
         })
         .catch(() => {
-          status.textContent = "The button artwork could not be loaded.";
+          triggerExit();
         });
     }
 
     return () => {
+      finished = true;
       document.documentElement.style.overflow = previousHtmlOverflow;
       document.body.style.overflow = previousBodyOverflow;
       cancelAnimationFrame(frame);
       window.clearTimeout(revealTimer);
+      window.clearTimeout(introDeadline);
+      window.clearTimeout(exitTimerRef.current);
       observer.disconnect();
       canvas.removeEventListener("webglcontextlost", onContextLost);
       canvas.removeEventListener("webglcontextrestored", initialize);

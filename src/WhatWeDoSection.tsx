@@ -141,10 +141,6 @@ export default function WhatWeDoSection() {
                   collaborative possibilities.
                 </Hi>
               </p>
-              <p>
-                Connections that encourage individuals to <Hi>learn, experiment and build</Hi>{' '}
-                together.
-              </p>
             </div>
 
             <div className="md:col-start-1 md:row-start-2" data-scroll-reveal="rise">
@@ -174,10 +170,10 @@ export default function WhatWeDoSection() {
 
           {/* What we do */}
           <aside
-            className="flex flex-col items-start text-left lg:items-end lg:text-right"
+            className="flex flex-col items-start pt-4 text-left lg:items-end lg:pt-[41.5px] lg:text-right"
             data-scroll-reveal="intro"
           >
-            <h1 className="font-display text-[34px] leading-[normal] text-white sm:text-[45.147px]">
+            <h1 className="font-display text-[34px] leading-[normal] text-white sm:text-[45.147px] lg:text-[clamp(38px,3.75vw,45.147px)]">
               what we <span className="text-[#73ffec]">do</span>
             </h1>
             <p className="mt-[29px] w-[280px] max-w-full text-[16px] font-medium leading-[normal] text-[#73ffec]">
@@ -187,7 +183,7 @@ export default function WhatWeDoSection() {
             </p>
             <div
               data-scroll-reveal="rise"
-              className={`mt-10 text-[26.625px] font-medium leading-[normal] whitespace-nowrap lg:mt-[131px] ${gradientText}`}
+              className={`mt-10 text-[26.625px] font-medium leading-[normal] whitespace-nowrap lg:mt-[89.5px] ${gradientText}`}
             >
               <p>One vision</p>
               <p>One strategy</p>
@@ -198,16 +194,13 @@ export default function WhatWeDoSection() {
 
         {/* Boundaries */}
         <section
-          className="relative mt-16 max-w-[850px] lg:ml-[3px] lg:mt-[67.5px]"
+          className="relative mt-16 max-w-[850px] lg:ml-[3px] lg:mt-[67.5px] lg:max-w-[min(850px,calc(100%_-_330px))]"
           data-scroll-reveal="intro"
         >
           <h2 className={`text-[26px] font-bold leading-[normal] ${gradientText}`}>
             A Community Without Disciplinary Boundaries
           </h2>
           <div className={`${bodyText} mt-[5.6px] max-w-[790px]`}>
-            <p>
-              <Hi>Innovation</Hi> rarely happens within a single field.
-            </p>
             <p>
               A technology enthusiast might find inspiration through a designer. An entrepreneur
               might discover a potential collaborator in a researcher. A creative individual might

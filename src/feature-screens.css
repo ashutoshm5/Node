@@ -19,10 +19,25 @@
   pointer-events: none;
 }
 
-/* Anchor the events frame to its bottom edge so its ribs continue into the next section. */
+/* Keep the glass columns on the same grid across the two sections. */
 .feature-backdrop[data-variant="events"] {
   top: auto;
   bottom: 0;
+}
+
+.backdrop-bank {
+  position: absolute;
+  inset: 0;
+  mask: var(--bank-edge-mask) center / max(100cqw, 100%) 100% no-repeat no-clip;
+}
+
+.feature-backdrop[data-variant="events"] .backdrop-bank {
+  /* These masks share the same center and cover the ribs beyond the design frame. */
+  mask-image:
+    var(--bank-edge-mask),
+    linear-gradient(var(--bank-fade-angle), transparent 72%, #000 88%),
+    linear-gradient(to bottom, transparent var(--bank-fade-start, 24%), #000 var(--bank-fade-end, 41%));
+  mask-composite: intersect;
 }
 
 .feature-backdrop .node-background {
@@ -32,7 +47,18 @@
   translate: none;
 }
 
+.feature-backdrop[data-variant="events"] .backdrop-bank[data-side="left"] {
+  --bank-fade-start: 42%;
+  --bank-fade-end: 78%;
+}
+
 .backdrop-bank[data-side="right"] {
+  --bank-fade-angle: 135deg;
+  --bank-edge-mask: linear-gradient(
+    to right,
+    transparent calc(50% + 68 * var(--backdrop-u)),
+    #000 calc(50% + 166 * var(--backdrop-u))
+  );
   --rib-mask: url("/assets/7007dd624ccdee32.svg?theme=aqua-v2");
   --mask-width: 814;
   --mask-height: 873;
@@ -42,6 +68,12 @@
 }
 
 .backdrop-bank[data-side="left"] {
+  --bank-fade-angle: 225deg;
+  --bank-edge-mask: linear-gradient(
+    to left,
+    transparent calc(50% + 68 * var(--backdrop-u)),
+    #000 calc(50% + 166 * var(--backdrop-u))
+  );
   --rib-mask: url("/assets/4dd35207210137d3.svg?theme=aqua-v2");
   --mask-width: 834.513;
   --mask-height: 895;
@@ -123,6 +155,23 @@
     calc(12 * var(--rib-scale) * var(--backdrop-u))
     calc(14.8 * var(--rib-scale) * var(--backdrop-u)) calc(4 * var(--rib-scale) * var(--backdrop-u))
     #050a09;
+}
+
+.backdrop-rib[data-soft-fade="true"],
+.backdrop-rib[data-glass-join="true"] {
+  mask: linear-gradient(
+    to bottom,
+    transparent var(--rib-fade-start, 16%),
+    rgb(0 0 0 / 0.12) var(--rib-fade-low, 34%),
+    rgb(0 0 0 / 0.55) var(--rib-fade-mid, 56%),
+    #000 88%
+  ) center / 200% 100% no-repeat no-clip;
+}
+
+.backdrop-rib[data-glass-join="true"] {
+  --rib-fade-start: 30%;
+  --rib-fade-low: 48%;
+  --rib-fade-mid: 68%;
 }
 
 .feature-intro,
@@ -392,9 +441,31 @@
 
 .engine-screen {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   min-block-size: max(100svh, calc(832 * var(--u)));
   padding-block-start: clamp(62px, 7.6cqw, 92px);
+}
+
+.events-screen::before,
+.engine-screen::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-inline: 0;
+  height: clamp(72px, 10cqw, 156px);
+  --seam-fade: var(--ink) 0%, rgb(0 0 0 / 0.96) 16%, rgb(0 0 0 / 0.74) 38%,
+    rgb(0 0 0 / 0.38) 62%, rgb(0 0 0 / 0.1) 84%, transparent 100%;
+  pointer-events: none;
+}
+
+.events-screen::before {
+  bottom: 0;
+  background: linear-gradient(to top, var(--seam-fade));
+}
+
+.engine-screen::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--seam-fade));
 }
 
 .engine-intro .feature-title {
@@ -413,23 +484,101 @@
   display: grid;
   align-items: end;
   align-self: end;
-  margin-block: clamp(44px, 6cqw, 82px) clamp(34px, 5.5cqw, 68px);
+  margin-block: clamp(44px, 6cqw, 82px) clamp(14px, 2cqw, 24px);
   padding-inline: 20px;
   text-align: center;
 }
 
 .engine-step {
   grid-area: 1 / 1;
+  opacity: 0;
   visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
 }
 
 .engine-step[data-current="true"] {
+  opacity: 1;
   visibility: visible;
-  animation: engine-step-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition-delay: 0s;
 }
 
-.engine-callout[data-turning="true"] .engine-step[data-current="true"] {
-  animation: engine-step-exit 150ms ease both;
+.engine-controls {
+  justify-self: center;
+  max-width: 100%;
+  margin-block-end: clamp(12px, 2cqw, 24px);
+  padding-inline: 16px;
+}
+
+.engine-step-buttons {
+  display: flex;
+  gap: clamp(8px, 2cqw, 26px);
+  border-bottom: 1px solid rgba(115, 255, 236, 0.22);
+}
+
+.engine-controls button {
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #c0cecc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.engine-step-buttons button {
+  position: relative;
+}
+
+.engine-step-buttons button[aria-current="step"],
+.engine-controls button:hover:not([aria-disabled="true"]) {
+  color: #a1efe4;
+}
+
+.engine-step-buttons button[aria-current="step"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  height: 2px;
+  background-color: #73ffec;
+}
+
+.engine-step-arrows {
+  display: none;
+}
+
+.engine-controls button:focus-visible {
+  outline: 2px solid #a1efe4;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .engine-step-buttons {
+    display: none;
+  }
+
+  .engine-step-arrows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .engine-step-arrows button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 12px;
+    border: 1px solid #3a756f;
+    border-radius: 999px;
+  }
+
+  .engine-step-arrows button span {
+    color: #a1efe4;
+  }
+
+  .engine-step-arrows button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
 }
 
 .engine-step h3 > img {
@@ -480,28 +629,20 @@
   stroke: var(--accent);
 }
 
-@keyframes engine-step-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+  .engine-dial[data-reveal-state="entered"] .engine-ring {
+    animation: engine-ring-reveal 420ms ease-out;
   }
 }
 
-@keyframes engine-step-exit {
-  to {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+@keyframes engine-ring-reveal {
+  from { rotate: -4deg; }
+  to { rotate: 0deg; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .engine-step[data-current="true"] {
-    animation: none;
+  .engine-step {
+    transition: none;
   }
 }
 

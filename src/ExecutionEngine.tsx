@@ -59,30 +59,31 @@ const blocks = Array.from({ length: blockCount }, (_, index) => {
   };
 });
 
-const rotationDuration = 720;
+const rotationDuration = 400;
 
 export default function ExecutionEngine() {
   const [active, setActive] = useState(initialStepIndex);
-  const [turning, setTurning] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const dialRef = useRef<HTMLDivElement>(null);
   const rotorRef = useRef<SVGGElement>(null);
   const activeIndex = useRef(initialStepIndex);
+  const angle = useRef(0);
   const animationFrame = useRef<number | null>(null);
 
   const goToStep = useCallback((next: number) => {
     const rotor = rotorRef.current;
-    const previous = activeIndex.current;
-    if (!rotor || animationFrame.current !== null || !steps[next] || next === previous) return;
+    if (!rotor || !steps[next] || next === activeIndex.current) return;
+    if (animationFrame.current !== null) cancelAnimationFrame(animationFrame.current);
 
-    const startAngle = (initialStepIndex - previous) * blocksPerStep * degreesPerBlock;
+    const startAngle = angle.current;
     const endAngle = (initialStepIndex - next) * blocksPerStep * degreesPerBlock;
     let litBlock = Math.round(-startAngle / degreesPerBlock) + blockCount / 2;
+    activeIndex.current = next;
+    setActive(next);
 
-    const draw = (angle: number) => {
+    const draw = (rotation: number) => {
+      angle.current = rotation;
       // Paths and rotation share the same center in SVG user coordinates.
-      rotor.setAttribute("transform", `rotate(${angle} 0 0)`);
-      const blockAtTop = Math.round(-angle / degreesPerBlock) + blockCount / 2;
+      rotor.setAttribute("transform", `rotate(${rotation} 0 0)`);
+      const blockAtTop = Math.round(-rotation / degreesPerBlock) + blockCount / 2;
       if (blockAtTop === litBlock) return;
 
       rotor.children[litBlock].setAttribute("data-active", "false");
@@ -92,10 +93,7 @@ export default function ExecutionEngine() {
 
     function finish() {
       draw(endAngle);
-      activeIndex.current = next;
       animationFrame.current = null;
-      setActive(next);
-      setTurning(false);
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -103,7 +101,6 @@ export default function ExecutionEngine() {
       return;
     }
 
-    setTurning(true);
     const startTime = performance.now();
     function animate(now: number) {
       const progress = Math.min(1, (now - startTime) / rotationDuration);
@@ -119,74 +116,9 @@ export default function ExecutionEngine() {
     animationFrame.current = requestAnimationFrame(animate);
   }, []);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const dial = dialRef.current;
-    if (!section || !dial) return;
-
-    let lastPixelWheel = -Infinity;
-    let wheelGestureHandled = false;
-    let touchStart: Touch | undefined;
-    let handledTouch = false;
-
-    const dialIsInView = () => {
-      const sectionTop = section.getBoundingClientRect().top;
-      const dialBounds = dial.getBoundingClientRect();
-      return sectionTop <= 24 && dialBounds.top < window.innerHeight - 60 && dialBounds.bottom > 60;
-    };
-
-    function onWheel(event: WheelEvent) {
-      if (event.ctrlKey || !event.deltaY || !dialIsInView()) return;
-      const next = activeIndex.current + Math.sign(event.deltaY);
-      if (!steps[next] && animationFrame.current === null) return;
-
-      event.preventDefault();
-      const pixelWheel = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL;
-      if (pixelWheel) {
-        if (event.timeStamp - lastPixelWheel >= 130) wheelGestureHandled = false;
-        lastPixelWheel = event.timeStamp;
-        if (wheelGestureHandled || Math.abs(event.deltaY) < 4) return;
-        wheelGestureHandled = true;
-      }
-      goToStep(next);
-    }
-
-    function onTouchStart(event: TouchEvent) {
-      touchStart = event.touches.length === 1 ? event.touches[0] : undefined;
-      handledTouch = false;
-    }
-
-    function onTouchMove(event: TouchEvent) {
-      if (!touchStart || event.touches.length !== 1) return;
-      if (handledTouch) {
-        if (event.cancelable) event.preventDefault();
-        return;
-      }
-      const touch = event.touches[0];
-      const delta = touchStart.clientY - touch.clientY;
-      if (Math.abs(delta) <= Math.abs(touchStart.clientX - touch.clientX) || !dialIsInView()) return;
-
-      const next = activeIndex.current + Math.sign(delta);
-      if (!steps[next] && animationFrame.current === null) return;
-      if (!event.cancelable) return;
-      event.preventDefault();
-      if (Math.abs(delta) < 28) return;
-
-      handledTouch = true;
-      goToStep(next);
-    }
-
-    section.addEventListener("wheel", onWheel, { passive: false });
-    section.addEventListener("touchstart", onTouchStart, { passive: true });
-    section.addEventListener("touchmove", onTouchMove, { passive: false });
-    return () => {
-      section.removeEventListener("wheel", onWheel);
-      section.removeEventListener("touchstart", onTouchStart);
-      section.removeEventListener("touchmove", onTouchMove);
-      if (animationFrame.current !== null) cancelAnimationFrame(animationFrame.current);
-      animationFrame.current = null;
-    };
-  }, [goToStep]);
+  useEffect(() => () => {
+    if (animationFrame.current !== null) cancelAnimationFrame(animationFrame.current);
+  }, []);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const previous = ["ArrowLeft", "ArrowUp", "PageUp"].includes(event.key);
@@ -203,7 +135,6 @@ export default function ExecutionEngine() {
     <section
       className="feature-screen engine-screen"
       id="execution-engine"
-      ref={sectionRef}
       aria-labelledby="execution-engine-title"
     >
       <FeatureBackdrop variant="execution" />
@@ -217,8 +148,6 @@ export default function ExecutionEngine() {
       </header>
       <div
         className="engine-callout"
-        data-scroll-reveal="rise"
-        data-turning={turning}
         aria-live="polite"
         aria-atomic="true"
       >
@@ -237,9 +166,47 @@ export default function ExecutionEngine() {
         ))}
       </div>
       <div
+        className="engine-controls"
+        role="group"
+        aria-label="Execution engine navigation"
+        onKeyDown={handleKeyDown}
+      >
+        <div className="engine-step-buttons">
+          {steps.map((step, index) => (
+            <button
+              key={step.label}
+              type="button"
+              aria-current={index === active ? "step" : undefined}
+              onClick={() => goToStep(index)}
+            >
+              {step.label}
+            </button>
+          ))}
+        </div>
+        <div className="engine-step-arrows">
+          <button
+            type="button"
+            aria-label={steps[active - 1] ? 'Previous step: ' + steps[active - 1].label : 'Previous step'}
+            aria-disabled={active === 0}
+            onClick={() => goToStep(activeIndex.current - 1)}
+          >
+            <span aria-hidden="true">←</span>
+            {steps[active - 1]?.label ?? "Previous"}
+          </button>
+          <button
+            type="button"
+            aria-label={steps[active + 1] ? 'Next step: ' + steps[active + 1].label : 'Next step'}
+            aria-disabled={active === steps.length - 1}
+            onClick={() => goToStep(activeIndex.current + 1)}
+          >
+            {steps[active + 1]?.label ?? "Next"}
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+      <div
         className="engine-dial"
         data-scroll-reveal="rise"
-        ref={dialRef}
         role="group"
         tabIndex={0}
         aria-label="Execution engine steps. Use the arrow keys to change steps."

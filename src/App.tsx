@@ -51,12 +51,37 @@ function Header() {
   );
 }
 
+const introSessionKey = "node-intro-seen";
+
+function shouldPlayIntro() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    return sessionStorage.getItem(introSessionKey) !== "yes";
+  } catch {
+    return true;
+  }
+}
+
 export default function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro);
+  const [showPage, setShowPage] = useState(() => !showIntro);
+
+  function revealPage() {
+    try {
+      sessionStorage.setItem(introSessionKey, "yes");
+    } catch {
+      // The homepage still opens if storage is unavailable.
+    }
+    setShowPage(true);
+  }
 
   return (
     <>
-      {showIntro && <IntroExperience onComplete={() => setShowIntro(false)} />}
+      {showIntro && (
+        <IntroExperience onReveal={revealPage} onComplete={() => setShowIntro(false)} />
+      )}
+      {showPage && (
+        <>
       <div className="node-page">
       <main id="home">
       <div className="composition relative overflow-x-clip">
@@ -114,6 +139,8 @@ export default function App() {
       <SiteFooter />
       </div>
       <SectionReveal />
+        </>
+      )}
     </>
   );
 }

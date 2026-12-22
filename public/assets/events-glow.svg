@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1123.19" height="1094.92" viewBox="0 0 1123.19 1094.92" fill="none">
+  <defs>
+    <filter id="glow" x="0" y="0" width="1123.19" height="1094.92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="91.3454" />
+    </filter>
+  </defs>
+  <path
+    d="M188.867 899.842L317.247 835.822C360.706 814.15 408.183 801.713 456.687 799.294C522.842 795.996 586.721 774.084 640.97 736.079L648.67 730.684L691.756 697.067C784.584 624.641 849.649 522.467 876.016 407.719L927.012 185.79"
+    stroke="#74ffec"
+    stroke-width="27.6804"
+    stroke-opacity="0.54"
+    filter="url(#glow)"
+  />
+</svg>
