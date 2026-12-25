@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AmbientBackground from "./components/AmbientBackground";
 import ContactSection from "./ContactSection";
 import EventsOverview from "./EventsOverview";
 import ExecutionEngine from "./ExecutionEngine";
@@ -130,11 +131,21 @@ export default function App() {
       </div>
       <EventsOverview />
       <ExecutionEngine />
-      <WhatWeDoSection />
-      <VisionMissionSection />
-      <WhatWeOfferSection />
-      <FaqSection />
-      <ContactSection />
+      <div className="relative overflow-x-clip bg-[#0d0d0d]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none sticky top-0 z-0 h-dvh w-full overflow-hidden"
+        >
+          <AmbientBackground />
+        </div>
+        <div className="relative z-[1] -mt-[100dvh] flex flex-col gap-[clamp(64px,7.5vw,112px)]">
+          <WhatWeDoSection />
+          <WhatWeOfferSection />
+          <VisionMissionSection />
+          <FaqSection />
+          <ContactSection />
+        </div>
+      </div>
       </main>
       <SiteFooter />
       </div>

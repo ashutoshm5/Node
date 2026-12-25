@@ -8,11 +8,12 @@ Interactive web experience for **NODE**, built with React 19, TypeScript, Vite 8
 - **Hero & Rotating Half-Orb (`App`, `Orb`)**: Fluid typography (`Lequire` + `Google Sans`) and navigation header paired with a continuously rotating WebGL2 half-orb (`orb.vert.glsl` / `orb.frag.glsl`) and 2D Canvas / static image fallbacks.
 - **Upcoming Summits & Sprints (`EventsOverview`)**: Interactive 3-card stacked deck with grayscale/active transitions and keyboard/ARIA support.
 - **Execution Engine (`ExecutionEngine`)**: Interactive execution gauge and step-driven workflow section with dynamic glass-rib backdrop (`FeatureBackdrop`).
-- **What We Do (`WhatWeDoSection`)**: Editorial overview (`What is NODE`, `Why NODE`, `A Community Without Disciplinary Boundaries`) over a `NodeAmbient` WebGL2 fluid background with a top black-dissolve blend and bottom-right 3D sculpture.
-- **Vision, Mission & Impact (`VisionMissionSection`)**: Right-aligned `VISION` and `MISSION` blocks, centered **The Impact We Want to Create** narrative, `NodeAmbient` WebGL2 background, and 3D `OrbitalGlassDiscs` sculpture.
-- **What We Offer (`WhatWeOfferSection`)**: Five die-cut pass cards (`Community & Networking`, `Events & Workshops`, `Project Building`, `Resources & Knowledge Sharing`, `Campus Network`) with staggered scroll-reveal animations over `AmbientBackground`.
-- **FAQ (`FaqSection`)**: Accessible interactive accordion over `AmbientBackground` with pointer-hover, click, and keyboard (`Escape`) support.
-- **Contact (`ContactSection`)**: Dark-themed contact form (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`) over `AmbientBackground`.
+- **What We Do (`WhatWeDoSection`, `EmeraldShapesCanvas`)**: Multi-stage 3D animated showcase driven by Three.js GLSL SDF raymarching (`Cross`, `Star`) and a `TorusKnotGeometry` sculpture (`Why NODE` → anticlockwise orbital sweep → `What is NODE` → full `WHAT WE DO` editorial layout with 5 floating circular discipline icon badges and a top black-dissolve blend).
+- **What We Offer (`WhatWeOfferSection`)**: Five die-cut pass cards (`Community & Networking`, `Events & Workshops`, `Project Building`, `Resources & Knowledge Sharing`, `Campus Network`) with staggered scroll-reveal animations.
+- **Vision, Mission & Impact (`VisionMissionSection`)**: Right-aligned `VISION` and `MISSION` blocks, centered **The Impact We Want to Create** narrative, and 3D `OrbitalGlassDiscs` sculpture.
+- **Unified WebGL2 Ambient Backdrop (`AmbientBackground`)**: Single sticky full-viewport WebGL2 fluid gradient spanning seamlessly behind `WhatWeDoSection`, `WhatWeOfferSection`, `VisionMissionSection`, `FaqSection`, and `ContactSection`.
+- **FAQ (`FaqSection`)**: Accessible interactive accordion with pointer-hover, click, and keyboard (`Escape`) support.
+- **Contact (`ContactSection`)**: Dark-themed contact form (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).
 - **Scroll Reveals & Footer (`SectionReveal`, `SiteFooter`)**: IntersectionObserver-driven `data-scroll-reveal` entrance animations across sections and a structured ecosystem footer.
 
 ## Tech Stack
@@ -21,7 +22,7 @@ Interactive web experience for **NODE**, built with React 19, TypeScript, Vite 8
 - **Language**: TypeScript 5.7
 - **3D & Shaders**: Three.js (`three`), custom WebGL2 shaders (`NodeAmbient`, `IntroExperience`, `Orb`)
 - **Build Tool**: Vite 8 (`@vitejs/plugin-react`)
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + custom CSS (`src/index.css`, `src/feature-screens.css`, `src/intro.css`, `src/vision-mission.css`, `src/what-we-offer.css`, `src/site-footer.css`)
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`) + custom CSS (`src/index.css`, `src/feature-screens.css`, `src/intro.css`, `src/what-we-do.css`, `src/vision-mission.css`, `src/what-we-offer.css`, `src/site-footer.css`)
 - **Fonts**: `Google Sans` (default sans/body) and `Lequire` (display headings), self-hosted in `public/fonts/`
 - **Formatting**: `oxfmt`
 
@@ -69,23 +70,26 @@ npm run format
 │   ├── EventsOverview.tsx           # Interactive stacked event cards section
 │   ├── ExecutionEngine.tsx          # Execution engine section
 │   ├── FeatureBackdrop.tsx          # Dynamic glass-rib & glow backdrop
-│   ├── WhatWeDoSection.tsx          # What We Do section with top black dissolve & WebGL2 backdrop
+│   ├── WhatWeDoSection.tsx          # Multi-stage 3D What We Do showcase with circular icon badges
+│   ├── WhatWeOfferSection.tsx       # Five die-cut pass cards section
 │   ├── VisionMissionSection.tsx     # Vision, Mission & Impact section with OrbitalGlassDiscs
-│   ├── WhatWeOfferSection.tsx       # Five die-cut pass cards section with WebGL2 backdrop
-│   ├── FaqSection.tsx               # Interactive FAQ accordion with WebGL2 backdrop
+│   ├── FaqSection.tsx               # Interactive FAQ accordion
 │   ├── ContactSection.tsx           # Dark-themed contact form section
 │   ├── SiteFooter.tsx               # Ecosystem footer
 │   ├── SectionReveal.tsx            # IntersectionObserver scroll-reveal controller
 │   ├── components/
-│   │   ├── AmbientBackground.tsx    # React wrapper for NodeAmbient WebGL2 fluid background
+│   │   ├── AmbientBackground.tsx    # React wrapper for unified NodeAmbient WebGL2 fluid backdrop
+│   │   ├── EmeraldShapesCanvas.tsx  # Three.js GLSL SDF + Torus Knot 3D canvas for What We Do
 │   │   ├── OrbitalGlassDiscs.js/.d.ts # Three.js frosted glass disc ring for Vision & Mission
 │   │   ├── NodeLogo.tsx             # Inline NODE SVG wordmark
 │   │   └── node-ambient.js          # Reusable WebGL2 simplex-noise fluid background
 │   ├── index.css                    # Theme font tokens, base styles, header, hero, and reveal keyframes
 │   ├── feature-screens.css          # Events, Execution, and dynamic rib backdrop styles
+│   ├── what-we-do.css               # Scoped What We Do choreography & circular badge styles
 │   ├── vision-mission.css           # Scoped Vision, Mission & Impact layout styles
 │   ├── what-we-offer.css            # Scoped What We Offer pass-cards layout & staggered reveal styles
-│   └── site-footer.css              # Footer layout styles
+│   ├── site-footer.css              # Footer layout styles
+│   └── three.d.ts                   # Module declaration for Three.js
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts

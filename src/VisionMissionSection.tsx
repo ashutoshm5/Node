@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import OrbitalGlassDiscs from './components/OrbitalGlassDiscs.js';
 import './vision-mission.css';
 
@@ -7,34 +6,9 @@ function StylizedO() {
 }
 
 export default function VisionMissionSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    const NodeAmbient = (window as unknown as { NodeAmbient?: new (el: HTMLElement, opts?: Record<string, unknown>) => { destroy: () => void } }).NodeAmbient;
-    if (!el || typeof NodeAmbient !== 'function') return undefined;
-
-    const ambient = new NodeAmbient(el, {
-      speed: 1,
-      brightness: 1,
-      colorIntensity: 1,
-      distortion: 1,
-      noiseFrequency: 1,
-      grain: 0.85,
-      highlightX: 0.82,
-      highlightY: 0.68,
-      highlightStrength: 0.18,
-    });
-
-    return () => {
-      ambient.destroy();
-    };
-  }, []);
-
   return (
     <section
       id="about-us"
-      ref={sectionRef}
       className="vm-about-section"
       aria-label="Vision, Mission and Impact"
     >

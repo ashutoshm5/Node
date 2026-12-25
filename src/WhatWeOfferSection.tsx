@@ -1,4 +1,3 @@
-import AmbientBackground from './components/AmbientBackground';
 import './what-we-offer.css';
 
 const A = '/assets';
@@ -181,8 +180,6 @@ function Pass06Campus() {
 export default function WhatWeOfferSection() {
   return (
     <section id="what-we-offer" className="wwo-section" aria-label="What we offer">
-      <AmbientBackground />
-
       <div className="wwo-stage">
         <header className="wwo-header" data-scroll-reveal="intro">
           <h2 className="wwo-heading">

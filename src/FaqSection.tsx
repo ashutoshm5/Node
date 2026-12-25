@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import AmbientBackground from './components/AmbientBackground';
 
 const assetPathPrefix = '/assets';
 const dividers = `${assetPathPrefix}/b2c5db23b4e5b3cb.svg`;
@@ -90,10 +89,8 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="relative isolate min-h-dvh overflow-x-clip bg-[#0d0d0d] px-5 pt-12 pb-20 text-white sm:pt-[89px]"
+      className="relative isolate overflow-x-clip bg-transparent px-5 pt-10 pb-10 text-white"
     >
-      <AmbientBackground />
-
       <div className="relative z-10">
         <h2
           id="faq-title"

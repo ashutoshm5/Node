@@ -1,33 +1,66 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import EmeraldShapesCanvas from './components/EmeraldShapesCanvas';
 import NodeLogo from './components/NodeLogo';
+import './what-we-do.css';
 
 const assetPathPrefix = '/assets';
-const imgCube = `${assetPathPrefix}/0113768831a595fa.png`;
-const imgLine7 = `${assetPathPrefix}/c6b5afd81992462d.svg`;
-const imgLine8 = `${assetPathPrefix}/2cbf3d06dc536a76.svg`;
-const imgLine9 = `${assetPathPrefix}/5fa6b57f663835cd.svg`;
 const imgNodeMark = `${assetPathPrefix}/f08a5b4181aa3819.svg`;
+
+const FLOATING_BADGES = [
+  {
+    id: 'analytics',
+    label: 'Analytics',
+    src: `${assetPathPrefix}/dea4a1816c92dea3.svg`,
+    groupInset: 'inset-[12.5%_8.33%]',
+    innerInset: 'inset-[-5%_-4.5%]',
+    slotClass: 'wwd-badge-slot--analytics',
+    floatDelay: '0s',
+  },
+  {
+    id: 'community',
+    label: 'Community & Networking',
+    src: `${assetPathPrefix}/9a3e50c96737ac6b.svg`,
+    groupInset: 'inset-[20.83%_4.17%_16.67%_4.17%]',
+    innerInset: 'inset-[-6%_-4.09%]',
+    slotClass: 'wwd-badge-slot--community',
+    floatDelay: '-1.4s',
+  },
+  {
+    id: 'ideation',
+    label: 'Ideation',
+    src: `${assetPathPrefix}/aa88bae6638cd0bb.svg`,
+    groupInset: 'inset-[7.08%_23.75%_8.33%_23.75%]',
+    innerInset: 'inset-[-4.43%_-7.14%]',
+    slotClass: 'wwd-badge-slot--ideation',
+    floatDelay: '-2.7s',
+  },
+  {
+    id: 'target',
+    label: 'Goals & Execution',
+    src: `${assetPathPrefix}/b9da503ddff0cb43.svg`,
+    groupInset: 'inset-[8.33%_8.33%_9.95%_9.95%]',
+    innerInset: 'inset-[-4.59%]',
+    slotClass: 'wwd-badge-slot--target',
+    floatDelay: '-3.9s',
+  },
+  {
+    id: 'code',
+    label: 'Engineering & Code',
+    src: `${assetPathPrefix}/d726674e52e11d1f.svg`,
+    groupInset: 'inset-[12.5%_4.17%]',
+    innerInset: 'inset-[-5%_-4.09%]',
+    slotClass: 'wwd-badge-slot--code',
+    floatDelay: '-5.1s',
+  },
+] as const;
 
 const Hi = ({ children }: { children: ReactNode }) => (
   <span className="text-[#73ffec]">{children}</span>
 );
 
-const gradientText =
-  'bg-clip-text bg-gradient-to-b from-white to-[#93fff1b5] text-transparent';
-
-function Line({ src, height }: { src: string; height: number }) {
-  return (
-    <div className="relative w-0" style={{ height }}>
-      <div className="absolute inset-[0_-0.5px]">
-        <img alt="" className="block max-w-none size-full" src={src} />
-      </div>
-    </div>
-  );
-}
-
 function NodeMark() {
   return (
-    <div className="relative h-[23.88px] w-[23px]">
+    <div className="relative h-[23.88px] w-[23px] shrink-0">
       <div className="absolute inset-[-15.39%_-24.48%_-19.37%_-22.01%]">
         <img alt="" className="block max-w-none size-full" src={imgNodeMark} />
       </div>
@@ -37,39 +70,202 @@ function NodeMark() {
 
 function RowLabel({ label }: { label: string }) {
   return (
-    <h2 className="flex flex-col items-start lg:items-end">
+    <h3 className="flex flex-col items-start md:items-end">
       <span className="font-body text-[16px] leading-[1.109] text-[#73ffec]">{label}</span>
       <span className="mt-1">
         <NodeLogo />
       </span>
-    </h2>
+    </h3>
   );
 }
 
-const bodyText = 'font-body text-[15px] leading-[1.45] text-white space-y-[16px]';
+function clamp01(v: number) {
+  return Math.min(1, Math.max(0, v));
+}
+
+function easeOutCubic(t: number) {
+  const x = clamp01(t);
+  return 1 - (1 - x) ** 3;
+}
+
+function easeInOutCubic(t: number) {
+  const x = clamp01(t);
+  return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+}
+
+const TOTAL_DURATION = 13.4;
 
 export default function WhatWeDoSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef(0);
+
+  // Direct DOM refs for 60fps synchronized choreography without React re-renders
+  const whyStageRef = useRef<HTMLDivElement>(null);
+  const whyBrandRef = useRef<HTMLDivElement>(null);
+  const whyKickerRef = useRef<HTMLParagraphElement>(null);
+  const whyLogoBoxRef = useRef<HTMLDivElement>(null);
+  const whyCopyRef = useRef<HTMLParagraphElement>(null);
+
+  const whatStageRef = useRef<HTMLDivElement>(null);
+  const whatBrandRef = useRef<HTMLDivElement>(null);
+  const whatKickerRef = useRef<HTMLParagraphElement>(null);
+  const whatLogoBoxRef = useRef<HTMLDivElement>(null);
+  const whatCopyRef = useRef<HTMLParagraphElement>(null);
+
+  const finalStageRef = useRef<HTMLDivElement>(null);
+  const finalHeadingRef = useRef<HTMLHeadingElement>(null);
+  const finalTimelineRef = useRef<HTMLDivElement>(null);
+  const finalBoundariesRef = useRef<HTMLDivElement>(null);
+  const badgeRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    const NodeAmbient = (window as unknown as { NodeAmbient?: new (el: HTMLElement, opts?: Record<string, unknown>) => { destroy: () => void } }).NodeAmbient;
-    if (!el || typeof NodeAmbient !== 'function') return undefined;
+    const section = sectionRef.current;
+    if (!section) return undefined;
 
-    const ambient = new NodeAmbient(el, {
-      speed: 1,
-      brightness: 1,
-      colorIntensity: 1,
-      distortion: 1,
-      noiseFrequency: 1,
-      grain: 0.85,
-      highlightX: 0.82,
-      highlightY: 0.68,
-      highlightStrength: 0.18,
-    });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let started = false;
+    let rafId = 0;
+    let prevNow = 0;
+
+    const applyChoreography = (t: number) => {
+      const mobile = window.innerWidth < 768;
+      const shiftPx = mobile ? 0 : window.innerWidth <= 960 ? -145 : -190;
+
+      // --- STAGE 1: WHY NODE (t = 1.0 -> 5.7s) ---
+      // Logo slides left (2.2 -> 3.15s) BEFORE data begins appearing (3.15 -> 4.0s)
+      const whyIn = easeOutCubic((t - 1.0) / 0.85);
+      const whyShift = easeInOutCubic((t - 2.2) / 0.95);
+      const whyDataIn = easeOutCubic((t - 3.15) / 0.85);
+      const whyOut = easeInOutCubic((t - 5.15) / 0.6);
+      const whyOpacity = whyIn * (1 - whyOut);
+
+      if (whyStageRef.current) {
+        whyStageRef.current.style.opacity = String(whyOpacity);
+        whyStageRef.current.style.visibility = whyOpacity > 0.002 ? 'visible' : 'hidden';
+      }
+      if (whyBrandRef.current) {
+        const y = (1 - whyIn) * 20 - whyOut * 12;
+        const s = 0.95 + 0.05 * whyIn - whyOut * 0.03;
+        const x = shiftPx * whyShift;
+        whyBrandRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+      }
+      if (whyKickerRef.current && whyLogoBoxRef.current) {
+        // Compute exact left-edge alignment with the NODE wordmark
+        const targetOffset = -(whyLogoBoxRef.current.offsetWidth - whyKickerRef.current.offsetWidth) / 2;
+        const kickerShift = mobile ? 0 : targetOffset * whyShift;
+        whyKickerRef.current.style.transform = `translate3d(${kickerShift}px, 0, 0)`;
+      }
+      if (whyCopyRef.current) {
+        const copyOpacity = whyDataIn * (1 - whyOut);
+        const copyX = (1 - whyDataIn) * 28;
+        whyCopyRef.current.style.opacity = String(copyOpacity);
+        whyCopyRef.current.style.transform = `translate3d(${copyX}px, 0, 0)`;
+      }
+
+      // --- STAGE 2: WHAT IS NODE (t = 6.4 -> 11.3s) ---
+      // Logo slides left (7.6 -> 8.55s) BEFORE data begins appearing (8.55 -> 9.4s)
+      const whatIn = easeOutCubic((t - 6.4) / 0.85);
+      const whatShift = easeInOutCubic((t - 7.6) / 0.95);
+      const whatDataIn = easeOutCubic((t - 8.55) / 0.85);
+      const whatOut = easeInOutCubic((t - 10.6) / 0.7);
+      const whatOpacity = whatIn * (1 - whatOut);
+
+      if (whatStageRef.current) {
+        whatStageRef.current.style.opacity = String(whatOpacity);
+        whatStageRef.current.style.visibility = whatOpacity > 0.002 ? 'visible' : 'hidden';
+      }
+      if (whatBrandRef.current) {
+        const y = (1 - whatIn) * 20 - whatOut * 12;
+        const s = 0.95 + 0.05 * whatIn - whatOut * 0.04;
+        const x = shiftPx * whatShift;
+        whatBrandRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+      }
+      if (whatKickerRef.current && whatLogoBoxRef.current) {
+        const targetOffset = -(whatLogoBoxRef.current.offsetWidth - whatKickerRef.current.offsetWidth) / 2;
+        const kickerShift = mobile ? 0 : targetOffset * whatShift;
+        whatKickerRef.current.style.transform = `translate3d(${kickerShift}px, 0, 0)`;
+      }
+      if (whatCopyRef.current) {
+        const copyOpacity = whatDataIn * (1 - whatOut);
+        const copyX = (1 - whatDataIn) * 28;
+        whatCopyRef.current.style.opacity = String(copyOpacity);
+        whatCopyRef.current.style.transform = `translate3d(${copyX}px, 0, 0)`;
+      }
+
+      // --- STAGE 3: FINAL FULL WHAT WE DO PAGE (t = 11.15 -> 13.1s, staggered gradual reveal) ---
+      const finalBase = easeOutCubic((t - 11.15) / 1.05);
+      const headP = easeOutCubic((t - 11.15) / 0.9);
+      const lineP = easeOutCubic((t - 11.5) / 1.0);
+      const boundP = easeOutCubic((t - 11.85) / 1.0);
+
+      if (finalStageRef.current) {
+        finalStageRef.current.style.opacity = String(finalBase);
+        finalStageRef.current.style.pointerEvents = finalBase > 0.8 ? 'auto' : 'none';
+      }
+      if (finalHeadingRef.current) {
+        finalHeadingRef.current.style.opacity = String(headP);
+        finalHeadingRef.current.style.transform = `translate3d(0, ${(1 - headP) * 22}px, 0)`;
+      }
+      if (finalTimelineRef.current) {
+        finalTimelineRef.current.style.opacity = String(lineP);
+        finalTimelineRef.current.style.transform = `translate3d(0, ${(1 - lineP) * 26}px, 0)`;
+      }
+      if (finalBoundariesRef.current) {
+        finalBoundariesRef.current.style.opacity = String(boundP);
+        finalBoundariesRef.current.style.transform = `translate3d(0, ${(1 - boundP) * 24}px, 0)`;
+      }
+
+      badgeRefs.current.forEach((el, idx) => {
+        if (!el) return;
+        const p = easeOutCubic((t - (11.65 + idx * 0.14)) / 0.85);
+        el.style.opacity = String(p);
+        el.style.transform = `translate3d(0, ${(1 - p) * 14}px, 0) scale(${0.84 + 0.16 * p})`;
+      });
+    };
+
+    if (reducedMotion.matches) {
+      timelineRef.current = TOTAL_DURATION;
+      applyChoreography(TOTAL_DURATION);
+      return undefined;
+    }
+
+    // Initialize clean hidden state before scrolling into view
+    applyChoreography(0);
+
+    const tick = (now: number) => {
+      if (prevNow) {
+        const dt = Math.min(0.05, Math.max(0, (now - prevNow) / 1000));
+        timelineRef.current = Math.min(TOTAL_DURATION, timelineRef.current + dt);
+      }
+      prevNow = now;
+      applyChoreography(timelineRef.current);
+
+      if (timelineRef.current < TOTAL_DURATION) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (started) return;
+        if (entries.some((e) => e.isIntersecting)) {
+          started = true;
+          prevNow = performance.now();
+          rafId = requestAnimationFrame(tick);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(section);
+
+    const onResize = () => applyChoreography(timelineRef.current);
+    window.addEventListener('resize', onResize);
 
     return () => {
-      ambient.destroy();
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 
@@ -77,59 +273,98 @@ export default function WhatWeDoSection() {
     <section
       id="what-we-do"
       ref={sectionRef}
-      className="relative min-h-dvh w-full overflow-hidden bg-[#0d0d0d] text-white"
+      className="wwd-section"
       aria-label="What we do"
     >
-      {/* Smooth black dissolve at upper edge to blend from ExecutionEngine */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[200px]"
-        style={{
-          background:
-            'linear-gradient(to bottom, #000000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 100%)',
-        }}
-      />
+      {/* Top black dissolve to blend cleanly from ExecutionEngine */}
+      <div aria-hidden="true" className="wwd-top-dissolve" />
 
-      {/* Cube — evenly cropped at bottom-right edge of section */}
-      <div
-        aria-hidden="true"
-        data-scroll-reveal="rise"
-        className="pointer-events-none absolute bottom-[-95px] right-[-95px] z-10 size-[360px] lg:bottom-[-140px] lg:right-[-140px] lg:size-[520px]"
-      >
-        <img alt="" className="absolute inset-0 max-w-none object-cover size-full" src={imgCube} />
+      {/* Three.js GLSL SDF + Torus Knot 3D Shapes */}
+      <EmeraldShapesCanvas timelineRef={timelineRef} />
+
+      {/* Circular discipline icon badges around the final WHAT WE DO stage */}
+      <div className="wwd-badges-layer" aria-hidden="true">
+        {FLOATING_BADGES.map((badge, idx) => (
+          <div
+            key={badge.id}
+            ref={(el) => {
+              badgeRefs.current[idx] = el;
+            }}
+            className={`wwd-badge-slot ${badge.slotClass}`}
+          >
+            <div
+              className="wwd-badge-circle"
+              style={{ animationDelay: badge.floatDelay }}
+              title={badge.label}
+            >
+              <div className="wwd-badge-linework">
+                <div className={`absolute ${badge.groupInset}`}>
+                  <div className={`absolute ${badge.innerInset}`}>
+                    <img alt="" className="block max-w-none size-full" src={badge.src} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
-      <div className="relative z-10 min-h-[832px] w-full px-[clamp(37px,7.9vw,101px)] pb-[260px] pt-16 lg:pb-[120px] lg:pt-[88px]">
-        <div className="relative flex flex-col-reverse gap-14 lg:flex-row lg:justify-between lg:gap-8">
-          {/* What is / Why */}
-          <section className="lg:mt-[41.5px] grid grid-cols-1 gap-y-10 md:grid-cols-[109px_23px_minmax(0,491px)] md:gap-x-[35px] md:gap-y-0 md:grid-rows-[177.5px_auto]">
-            <div
-              aria-hidden="true"
-              data-scroll-reveal="rise"
-              className="hidden md:col-start-2 md:row-span-2 md:row-start-1 md:flex md:flex-col md:items-center"
-            >
-              <Line src={imgLine7} height={20} />
-              <div className="mt-[3.5px]">
-                <NodeMark />
-              </div>
-              <div className="mt-[4.12px]">
-                <Line src={imgLine8} height={145.5} />
-              </div>
-              <div className="mt-[3.5px]">
-                <NodeMark />
-              </div>
-              <div className="mt-[4.12px]">
-                <Line src={imgLine9} height={122.5} />
-              </div>
+      {/* Animated Stage 1: Why NODE + data */}
+      <div ref={whyStageRef} className="wwd-stage-overlay" aria-hidden="true">
+        <div className="wwd-hero-row">
+          <div ref={whyBrandRef} className="wwd-hero-brand">
+            <p ref={whyKickerRef} className="wwd-hero-kicker">
+              Why
+            </p>
+            <div ref={whyLogoBoxRef} className="wwd-logo-giant">
+              <NodeLogo />
             </div>
+          </div>
+          <p ref={whyCopyRef} className="wwd-hero-copy">
+            <Hi>NODE</Hi> aims to address this gap by creating a connected environment where people
+            can discover one another,{' '}
+            <Hi>share their interests and explore opportunities collectively.</Hi>
+          </p>
+        </div>
+      </div>
 
-            <div className="md:col-start-1 md:row-start-1 md:pt-[0.5px]" data-scroll-reveal="rise">
+      {/* Animated Stage 2: What is NODE + data */}
+      <div ref={whatStageRef} className="wwd-stage-overlay" aria-hidden="true">
+        <div className="wwd-hero-row">
+          <div ref={whatBrandRef} className="wwd-hero-brand">
+            <p ref={whatKickerRef} className="wwd-hero-kicker">
+              What is
+            </p>
+            <div ref={whatLogoBoxRef} className="wwd-logo-giant">
+              <NodeLogo />
+            </div>
+          </div>
+          <p ref={whatCopyRef} className="wwd-hero-copy">
+            <Hi>NODE</Hi> is an emerging <Hi>multidisciplinary community</Hi> designed to bring
+            together <Hi>students, creators, innovators and aspiring builders.</Hi>
+          </p>
+        </div>
+      </div>
+
+      {/* Stage 3: Final Full WHAT WE DO Page */}
+      <div ref={finalStageRef} className="wwd-final-stage">
+        <h2 ref={finalHeadingRef} className="wwd-final-heading">
+          what we <span className="text-[#73ffec]">do</span>
+        </h2>
+
+        <div ref={finalTimelineRef} className="wwd-final-timeline">
+          <div className="wwd-timeline-row">
+            <div className="md:pt-[14px]">
               <RowLabel label="What is" />
             </div>
-            <div
-              className={`${bodyText} md:col-start-3 md:row-start-1 md:pt-[18.5px]`}
-              data-scroll-reveal="rise"
-            >
+            <div aria-hidden="true" className="wwd-timeline-rail-cell">
+              <div className="wwd-timeline-stem wwd-timeline-stem--top" />
+              <div className="my-[4px]">
+                <NodeMark />
+              </div>
+              <div className="wwd-timeline-stem wwd-timeline-stem--grow" />
+            </div>
+            <div className="wwd-final-body md:pt-[22px] md:pb-10">
               <p>
                 <Hi>NODE</Hi> is an emerging <Hi>multidisciplinary community</Hi> designed to bring
                 together <Hi>students, creators, innovators and aspiring builders.</Hi>
@@ -141,19 +376,25 @@ export default function WhatWeDoSection() {
                   collaborative possibilities.
                 </Hi>
               </p>
+              <p>
+                Connections that encourage individuals to <Hi>learn, experiment and build</Hi>{' '}
+                together.
+              </p>
             </div>
+          </div>
 
-            <div className="md:col-start-1 md:row-start-2" data-scroll-reveal="rise">
+          <div className="wwd-timeline-row">
+            <div className="md:pt-[14px]">
               <RowLabel label="Why" />
             </div>
-            <div
-              className={`${bodyText} md:col-start-3 md:row-start-2 md:pt-[19px]`}
-              data-scroll-reveal="rise"
-            >
-              <p>
-                Opportunities often exist, but discovering them, finding the right people and taking
-                the first step can be challenging.
-              </p>
+            <div aria-hidden="true" className="wwd-timeline-rail-cell">
+              <div className="wwd-timeline-stem" style={{ height: '22px' }} />
+              <div className="my-[4px]">
+                <NodeMark />
+              </div>
+              <div className="wwd-timeline-stem wwd-timeline-stem--bottom" />
+            </div>
+            <div className="wwd-final-body md:pt-[22px]">
               <p>
                 Students may have ideas but lack access to <Hi>collaborators</Hi>. Individuals may
                 want to explore unfamiliar fields but struggle to find the right community. Talented
@@ -166,57 +407,27 @@ export default function WhatWeDoSection() {
                 <Hi>share their interests and explore opportunities collectively.</Hi>
               </p>
             </div>
-          </section>
-
-          {/* What we do */}
-          <aside
-            className="flex flex-col items-start pt-4 text-left lg:items-end lg:pt-[41.5px] lg:text-right"
-            data-scroll-reveal="intro"
-          >
-            <h1 className="font-display text-[34px] leading-[normal] text-white sm:text-[45.147px] lg:text-[clamp(38px,3.75vw,45.147px)]">
-              what we <span className="text-[#73ffec]">do</span>
-            </h1>
-            <p className="mt-[29px] w-[280px] max-w-full text-[16px] font-medium leading-[normal] text-[#73ffec]">
-              <span className="text-white">A </span>Community{' '}
-              <span className="text-white">Built Around</span> Connection, Curiosity
-              <span className="text-white"> and</span> Creation.
-            </p>
-            <div
-              data-scroll-reveal="rise"
-              className={`mt-10 text-[26.625px] font-medium leading-[normal] whitespace-nowrap lg:mt-[89.5px] ${gradientText}`}
-            >
-              <p>One vision</p>
-              <p>One strategy</p>
-              <p>One commitment</p>
-            </div>
-          </aside>
+          </div>
         </div>
 
-        {/* Boundaries */}
-        <section
-          className="relative mt-16 max-w-[850px] lg:ml-[3px] lg:mt-[67.5px] lg:max-w-[min(850px,calc(100%_-_330px))]"
-          data-scroll-reveal="intro"
-        >
-          <h2 className={`text-[26px] font-bold leading-[normal] ${gradientText}`}>
+        <div ref={finalBoundariesRef} className="wwd-final-boundaries">
+          <h3 className="wwd-final-boundaries-title">
             A Community Without Disciplinary Boundaries
-          </h2>
-          <div className={`${bodyText} mt-[5.6px] max-w-[790px]`}>
+          </h3>
+          <div className="wwd-final-boundaries-body">
             <p>
               A technology enthusiast might find inspiration through a designer. An entrepreneur
               might discover a potential collaborator in a researcher. A creative individual might
               bring a completely different perspective to a technical challenge.
             </p>
-            <div>
-              <p>
-                <Hi>NODE</Hi> aims to encourage these intersections.
-              </p>
-              <p>
-                The community welcomes diverse interests and perspectives, creating room for
-                conversations and collaborations that might not otherwise happen.
-              </p>
-            </div>
+            <p>
+              <Hi>NODE</Hi> aims to encourage these intersections.
+              <br />
+              The community welcomes diverse interests and perspectives, creating room for
+              conversations and collaborations that might not otherwise happen.
+            </p>
           </div>
-        </section>
+        </div>
       </div>
     </section>
   );

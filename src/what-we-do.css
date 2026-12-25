@@ -1,0 +1,373 @@
+.wwd-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: visible;
+  background-color: transparent;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wwd-top-dissolve {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    #000000 0%,
+    rgba(0, 0, 0, 0.72) 42%,
+    transparent 100%
+  );
+}
+
+/* Centered hero lockups for Stage 1 (Why NODE) and Stage 2 (What is NODE) */
+.wwd-stage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 72px);
+  pointer-events: none;
+}
+
+.wwd-hero-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 1040px;
+}
+
+.wwd-hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.wwd-hero-kicker {
+  margin: 0 0 14px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(26px, 3.1vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #73ffec;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.wwd-hero-logo-box {
+  position: relative;
+  width: clamp(218px, 31vw, 392px);
+  height: calc(clamp(218px, 31vw, 392px) * 25.681 / 109);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wwd-hero-logo-scaler {
+  transform: scale(clamp(2, 0.285vw, 3.6));
+  transform-origin: center;
+}
+
+/* Fallback CSS scaling using container size for crisp giant NODE logo */
+.wwd-logo-giant {
+  --logo-scale: 3.45;
+  width: calc(109px * var(--logo-scale));
+  height: calc(25.681px * var(--logo-scale));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wwd-logo-giant > * {
+  transform: scale(var(--logo-scale));
+  transform-origin: center;
+}
+
+.wwd-hero-copy {
+  position: absolute;
+  left: calc(50% + 52px);
+  bottom: -4px;
+  margin: 0;
+  max-width: min(350px, 36vw);
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(15px, 1.45vw, 20px);
+  font-weight: 400;
+  line-height: 1.24;
+  color: #ffffff;
+  text-align: left;
+  will-change: transform, opacity;
+}
+
+/* Final full WHAT WE DO composition (matching Frame 4) */
+.wwd-final-stage {
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(72px, 8vh, 108px) clamp(24px, 5vw, 64px) clamp(92px, 11vh, 128px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: opacity, transform;
+}
+
+/* Circular floating discipline icon badges (Figma MacBook Air - 15) */
+.wwd-badges-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.wwd-badge-slot {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  will-change: opacity, transform;
+}
+
+/* Exact artboard coordinates mapped from Figma 1280x832 frame */
+.wwd-badge-slot--analytics {
+  left: 16.8%;
+  top: 16.1%;
+}
+
+.wwd-badge-slot--community {
+  right: 10.47%;
+  top: 12.3%;
+}
+
+.wwd-badge-slot--ideation {
+  left: 8.125%;
+  top: 57.7%;
+}
+
+.wwd-badge-slot--target {
+  right: 11.33%;
+  top: 83.5%;
+}
+
+.wwd-badge-slot--code {
+  left: calc(50% - 20px);
+  bottom: clamp(22px, 5.8%, 50px);
+}
+
+.wwd-badge-circle {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: 1px solid #53746c;
+  background: radial-gradient(
+    28.57px circle at 31.43% 25.72%,
+    #344b47 0%,
+    #223633 25%,
+    #10211f 50%,
+    #081312 75%,
+    #000504 100%
+  );
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+  animation: wwd-badge-float 6.2s ease-in-out infinite;
+}
+
+.wwd-badge-linework {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 22px;
+  height: 22px;
+  overflow: hidden;
+}
+
+@keyframes wwd-badge-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wwd-badge-circle {
+    animation: none;
+  }
+}
+
+.wwd-final-heading {
+  margin: 0;
+  font-family: 'Lequire', 'Google Sans', sans-serif;
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-align: center;
+  will-change: opacity, transform;
+}
+
+.wwd-final-timeline {
+  margin-top: clamp(36px, 5vh, 56px);
+  width: 100%;
+  max-width: 740px;
+  display: flex;
+  flex-direction: column;
+  will-change: opacity, transform;
+}
+
+.wwd-timeline-row {
+  display: grid;
+  grid-template-columns: 112px 24px minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: stretch;
+}
+
+.wwd-timeline-rail-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wwd-timeline-stem {
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(115, 255, 236, 0.32),
+    rgba(115, 255, 236, 0.32)
+  );
+}
+
+.wwd-timeline-stem--top {
+  height: 22px;
+  background: linear-gradient(to bottom, transparent, rgba(115, 255, 236, 0.35));
+}
+
+.wwd-timeline-stem--grow {
+  flex: 1 1 auto;
+  min-height: 36px;
+}
+
+.wwd-timeline-stem--bottom {
+  flex: 1 1 auto;
+  min-height: 28px;
+  background: linear-gradient(to bottom, rgba(115, 255, 236, 0.35), transparent);
+}
+
+.wwd-final-body {
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(13.5px, 1.15vw, 15px);
+  line-height: 1.38;
+  color: #ffffff;
+}
+
+.wwd-final-body p {
+  margin: 0;
+}
+
+.wwd-final-body p + p {
+  margin-top: 14px;
+}
+
+.wwd-final-boundaries {
+  margin-top: clamp(44px, 6.5vh, 72px);
+  max-width: 780px;
+  text-align: center;
+  will-change: opacity, transform;
+}
+
+.wwd-final-boundaries-title {
+  margin: 0;
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(22px, 2.3vw, 29px);
+  font-weight: 700;
+  line-height: 1.2;
+  background-image: linear-gradient(to bottom, #ffffff, rgba(147, 255, 241, 0.78));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wwd-final-boundaries-body {
+  margin-top: 14px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: clamp(13px, 1.1vw, 14.5px);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.wwd-final-boundaries-body p {
+  margin: 0;
+}
+
+.wwd-final-boundaries-body p + p {
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .wwd-logo-giant {
+    --logo-scale: 2.5;
+  }
+
+  .wwd-hero-copy {
+    left: calc(50% + 30px);
+    max-width: 40vw;
+  }
+}
+
+@media (max-width: 767px) {
+  /* On mobile widths, keep all 5 icon badges neatly centered below copy instead of overlapping text */
+  .wwd-badges-layer {
+    inset: auto 0 24px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .wwd-badge-slot {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+  }
+  .wwd-logo-giant {
+    --logo-scale: 1.85;
+  }
+
+  .wwd-hero-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .wwd-hero-copy {
+    position: static;
+    bottom: auto;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .wwd-timeline-row {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+
+  .wwd-timeline-rail-cell {
+    display: none;
+  }
+}

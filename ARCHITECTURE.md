@@ -16,8 +16,8 @@
    - `EventsOverview` (`#events`)
    - `ExecutionEngine`
    - `WhatWeDoSection` (`#what-we-do`)
-   - `VisionMissionSection` (`#about-us`)
    - `WhatWeOfferSection` (`#what-we-offer`)
+   - `VisionMissionSection` (`#about-us`)
    - `FaqSection` (`#faq`)
    - `ContactSection` (`#contact`)
    - `SiteFooter`
@@ -40,14 +40,15 @@ When `IntroExperience` finishes its animation sequence, it applies `.exiting` (o
 ## 5. WebGL2 Ambient Background & 3D Three.js Sections
 
 - **`NodeAmbient` (`src/components/node-ambient.js`, `src/components/AmbientBackground.tsx`)**:
-  - Full-section WebGL2 simplex-noise + FBM fluid gradient mounted at layer `0` behind `WhatWeDoSection`, `VisionMissionSection`, `WhatWeOfferSection`, `FaqSection`, and `ContactSection`.
+  - Mounted once inside a sticky full-viewport backdrop container in `src/App.tsx` behind `WhatWeDoSection`, `WhatWeOfferSection`, `VisionMissionSection`, `FaqSection`, and `ContactSection` so all five gradient-backed sections transition seamlessly with no horizontal seams.
   - Automatically pauses when offscreen/hidden or under `prefers-reduced-motion`, and cleans up WebGL resources on unmount.
-- **`WhatWeDoSection` (`src/WhatWeDoSection.tsx`)**:
-  - Uses a `200px` top black-dissolve gradient overlay (`#000000` → `transparent`) at `z-[1]` to blend seamlessly from `ExecutionEngine`, and anchors the 3D cube sculpture evenly cropped at the bottom-right corner.
+- **`WhatWeDoSection` (`src/WhatWeDoSection.tsx`, `src/what-we-do.css`, `src/components/EmeraldShapesCanvas.tsx`)**:
+  - Uses a `200px` top black-dissolve gradient overlay (`#000000` → `transparent`) to blend cleanly from `ExecutionEngine`.
+  - Runs an IntersectionObserver-triggered 60fps `requestAnimationFrame` choreography synchronized with Three.js GLSL SDF raymarched shapes (`Cross`, `Star`) and a `TorusKnotGeometry` sculpture (`Why NODE` → orbital sweep → `What is NODE` → full `WHAT WE DO` timeline + 5 circular Figma discipline icon badges, with a `240px` bottom canvas bleed so the lower-left star extends uncropped toward the next section).
+- **`WhatWeOfferSection` (`src/WhatWeOfferSection.tsx`, `src/what-we-offer.css`)**:
+  - Renders five die-cut ticket pass cards (`Community & Networking`, `Events & Workshops`, `Project Building`, `Resources & Knowledge Sharing`, `Campus Network`) and their accompanying descriptions over the shared backdrop.
+  - Uses `data-scroll-reveal="intro"` on the header and `data-scroll-reveal="rise"` with staggered `70ms` delays across the five pass columns.
 - **`VisionMissionSection` (`src/VisionMissionSection.tsx`, `src/vision-mission.css`, `src/components/OrbitalGlassDiscs.js`)**:
   - Renders 10 Three.js `MeshPhysicalMaterial` frosted emerald-teal glass discs (`backgroundTransparency={true}`) on the left, right-aligned `VISION` / `MISSION` blocks, and centered **The Impact We Want to Create** copy.
-- **`WhatWeOfferSection` (`src/WhatWeOfferSection.tsx`, `src/what-we-offer.css`)**:
-  - Renders five die-cut ticket pass cards (`Community & Networking`, `Events & Workshops`, `Project Building`, `Resources & Knowledge Sharing`, `Campus Network`) and their accompanying descriptions over `AmbientBackground`.
-  - Uses `data-scroll-reveal="intro"` on the header and `data-scroll-reveal="rise"` with staggered `70ms` delays across the five pass columns.
 - **`FaqSection` & `ContactSection` (`src/FaqSection.tsx`, `src/ContactSection.tsx`)**:
-  - Both sit on `#0d0d0d` with `AmbientBackground` and `Google Sans` typography; `FaqSection` uses CSS grid-row transitions for accessible accordion expansion, and `ContactSection` provides controlled form state (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).
+  - Both sit transparently over the shared `AmbientBackground` with `Google Sans` typography; `FaqSection` uses CSS grid-row transitions for accessible accordion expansion, and `ContactSection` provides controlled form state (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).

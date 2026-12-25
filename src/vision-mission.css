@@ -1,14 +1,12 @@
 .vm-about-section {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
   width: 100%;
-  background-color: #0d0d0d;
+  background-color: transparent;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(48px, 6vw, 78px) clamp(20px, 7.35vw, 120px) clamp(56px, 7vw, 88px);
+  padding: clamp(32px, 4vw, 48px) clamp(20px, 7.35vw, 120px);
 }
 
 .vm-orbital-layer {

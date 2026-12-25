@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from 'react';
-import AmbientBackground from './components/AmbientBackground';
 
 type SenderType = 'individual' | 'company';
 
@@ -35,10 +34,8 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative isolate overflow-x-clip bg-[#0d0d0d] px-5 pt-16 pb-24 text-white sm:pt-24 sm:pb-28"
+      className="relative isolate overflow-x-clip bg-transparent px-5 pt-10 pb-24 text-white sm:pb-28"
     >
-      <AmbientBackground />
-
       <div className="relative z-10 mx-auto w-full max-w-[732px]">
         <header className="text-center" data-scroll-reveal="intro">
           <h2
