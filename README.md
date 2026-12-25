@@ -13,7 +13,7 @@ Interactive web experience for **NODE**, built with React 19, TypeScript, Vite 8
 - **Vision, Mission & Impact (`VisionMissionSection`)**: Right-aligned `VISION` and `MISSION` blocks, centered **The Impact We Want to Create** narrative, and 3D `OrbitalGlassDiscs` sculpture.
 - **Unified WebGL2 Ambient Backdrop (`AmbientBackground`)**: Single sticky full-viewport WebGL2 fluid gradient spanning seamlessly behind `WhatWeDoSection`, `WhatWeOfferSection`, `VisionMissionSection`, `FaqSection`, and `ContactSection`.
 - **FAQ (`FaqSection`)**: Accessible interactive accordion with pointer-hover, click, and keyboard (`Escape`) support.
-- **Contact (`ContactSection`)**: Dark-themed contact form (`Name`, `Company or Individual`, `Mail ID`, `Phone No`, `Message`, `Send`).
+- **Contact (`ContactSection`)**: Interactive `#5afad6` contact card (`Your name`, `Company or Individual` + conditional organization name, `Mail ID`, `Your phone`, `Services` custom dropdown for `Workshops` / `Community events` / `Mentorship`, `Message`, inline validation, and `Request received` confirmation flow).
 - **Scroll Reveals & Footer (`SectionReveal`, `SiteFooter`)**: IntersectionObserver-driven `data-scroll-reveal` entrance animations across sections and a structured ecosystem footer.
 
 ## Tech Stack
